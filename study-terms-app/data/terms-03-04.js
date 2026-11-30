@@ -94,7 +94,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "pipeline",
-    "src": "03-04 · 03-05 · 03-06 · 03-09",
+    "src": "03-04 · 03-05 · 03-06 · 03-09 · 04-02",
     "term": "Pipeline",
     "ko": "파이프라인 (단계별 처리 흐름)",
     "full": "",
@@ -445,6 +445,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "precision-recall",
+    "src": "03-04 · 04-02",
     "term": "Precision / Recall",
     "ko": "정밀도 / 재현율",
     "full": "",
@@ -583,7 +584,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "reproducibility",
-    "src": "03-04 · 03-05",
+    "src": "03-04 · 03-05 · 04-02",
     "term": "Reproducibility",
     "ko": "재현성",
     "full": "",

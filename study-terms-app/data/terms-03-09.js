@@ -61,6 +61,7 @@ addSection('03-09', "AI 적용 지점과 PoC", [
   },
   {
     "id": "ticket-routing",
+    "src": "03-09 · 04-02",
     "term": "Ticket Routing",
     "ko": "문의 분류 (티켓 라우팅)",
     "full": "",
@@ -404,6 +405,7 @@ addSection('03-09', "AI 적용 지점과 PoC", [
   },
   {
     "id": "leaderboard",
+    "src": "03-09 · 04-02",
     "term": "Leaderboard",
     "ko": "리더보드 (모델 순위표)",
     "full": "",

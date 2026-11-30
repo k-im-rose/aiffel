@@ -365,6 +365,7 @@ addSection('03-02', "트랜스포머와 언어 모델", [
   },
   {
     "id": "gpt",
+    "src": "03-02 · 04-02",
     "term": "GPT",
     "ko": "지피티 (GPT 계열)",
     "full": "Generative Pre-trained Transformer",
@@ -397,7 +398,7 @@ addSection('03-02', "트랜스포머와 언어 모델", [
   },
   {
     "id": "in-context-learning",
-    "src": "03-02 · 03-08 · 04-01",
+    "src": "03-02 · 03-08 · 04-01 · 04-02",
     "term": "In-context Learning",
     "ko": "인컨텍스트 러닝",
     "full": "",
@@ -431,7 +432,7 @@ addSection('03-02', "트랜스포머와 언어 모델", [
     "term": "Reinforcement Learning",
     "ko": "강화학습",
     "def": "환경에서 행동하고 보상을 받는 경험을 바탕으로, 앞으로 얻을 보상이 커지도록 행동 선택 방법을 배우는 방식이에요. 행동 주체는 에이전트, 행동을 고르는 규칙이나 확률 분포는 정책(policy)이에요.",
-    "src": "03-02 · 04-01"
+    "src": "03-02 · 04-01 · 04-02"
   },
   {
     "full": "",
@@ -478,10 +479,11 @@ addSection('03-02', "트랜스포머와 언어 모델", [
     "term": "SFT",
     "ko": "지시학습 (지도 미세조정)",
     "def": "입력과 바람직한 출력의 짝으로 사전학습 모델을 추가 학습시키는 방법이에요. 지시 수행·출력 형식·특정 작업을 가르칠 수 있어요. 새 사실을 학습하기도 하지만 정확한 지식 갱신이 보장되지는 않아요.",
-    "src": "03-02"
+    "src": "03-02 · 04-02"
   },
   {
     "id": "rlhf",
+    "src": "03-02 · 04-02",
     "term": "RLHF",
     "ko": "사람 피드백 강화학습",
     "full": "Reinforcement Learning from Human Feedback",
@@ -580,6 +582,7 @@ addSection('03-02', "트랜스포머와 언어 모델", [
   },
   {
     "id": "bleu",
+    "src": "03-02 · 04-02",
     "term": "BLEU",
     "ko": "블루 (번역 품질 점수)",
     "full": "Bilingual Evaluation Understudy",

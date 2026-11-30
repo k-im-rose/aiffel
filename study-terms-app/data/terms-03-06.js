@@ -125,6 +125,7 @@ addSection('03-06', "멀티모달과 음성 AI", [
   },
   {
     "id": "gpt-4o",
+    "src": "03-06 · 04-02",
     "term": "GPT-4o",
     "ko": "지피티-포오",
     "full": "Generative Pre-trained Transformer 4 omni",
@@ -139,6 +140,7 @@ addSection('03-06', "멀티모달과 음성 AI", [
   },
   {
     "id": "gemini",
+    "src": "03-06 · 04-02",
     "term": "Gemini",
     "ko": "제미나이",
     "full": "",
