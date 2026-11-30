@@ -17,6 +17,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "four-levers",
+    "src": "04-01 · 04-02",
     "term": "Instruction · Context · Tool · Loop",
     "ko": "지시·맥락·도구·루프",
     "full": "",
@@ -46,6 +47,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "swe-bench-verified",
+    "src": "04-01 · 04-02",
     "term": "SWE-bench Verified",
     "ko": "SWE-bench 검증판",
     "full": "Software Engineering benchmark",
@@ -61,6 +63,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "workflow-vs-agent",
+    "src": "04-01 · 04-02",
     "term": "Workflow vs Agent",
     "ko": "워크플로와 에이전트",
     "full": "",
@@ -76,6 +79,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "approval-boundary",
+    "src": "04-01 · 04-02",
     "term": "Approval Boundary",
     "ko": "승인 경계",
     "full": "",
@@ -91,6 +95,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "message-roles",
+    "src": "04-01 · 04-02",
     "term": "system / user / assistant",
     "ko": "메시지 역할",
     "full": "",
@@ -151,6 +156,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "rag",
+    "src": "04-01 · 04-02",
     "term": "RAG",
     "ko": "검색 증강 생성",
     "full": "Retrieval-Augmented Generation",
@@ -181,6 +187,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "zero-few-shot",
+    "src": "04-01 · 04-02",
     "term": "Zero-shot / Few-shot",
     "ko": "제로샷 / 퓨샷",
     "full": "",
@@ -196,6 +203,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "chain-of-thought",
+    "src": "04-01 · 04-02",
     "term": "Chain-of-Thought",
     "ko": "생각의 사슬 (CoT)",
     "full": "Chain-of-Thought",
@@ -211,6 +219,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "gsm8k",
+    "src": "04-01 · 04-02",
     "term": "GSM8K",
     "ko": "초등 수학 문장제 시험",
     "full": "Grade School Math 8K",
@@ -226,6 +235,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "reflexion",
+    "src": "04-01 · 04-02",
     "term": "Reflexion",
     "ko": "리플렉션 (실패 기록 기법)",
     "full": "",
@@ -241,6 +251,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "role-prompting",
+    "src": "04-01 · 04-02",
     "term": "Role Prompting",
     "ko": "역할 주기",
     "full": "",
@@ -256,6 +267,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "reasoning-model",
+    "src": "04-01 · 04-02",
     "term": "Reasoning Model",
     "ko": "추론 모델",
     "full": "",
@@ -271,6 +283,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "r1-zero",
+    "src": "04-01 · 04-02",
     "term": "DeepSeek-R1-Zero",
     "ko": "R1-Zero 실험",
     "full": "",
@@ -335,6 +348,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "stepwise-structure",
+    "src": "04-01 · 04-02",
     "term": "Start Simple Ladder",
     "ko": "단순한 구조에서 시작하기",
     "full": "",
@@ -350,6 +364,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "measure-ai-effect",
+    "src": "04-01 · 04-02",
     "term": "Measuring AI Effect (METR study)",
     "ko": "AI 효과를 직접 재 보기",
     "full": "",

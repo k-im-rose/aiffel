@@ -99,6 +99,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "greedy-decoding",
+    "src": "03-03 · 04-02",
     "term": "Greedy Decoding",
     "ko": "탐욕적 선택 (그리디)",
     "full": "",
@@ -115,6 +116,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "sampling",
+    "src": "03-03 · 04-02",
     "term": "Sampling",
     "ko": "샘플링 (확률로 뽑기)",
     "full": "",
@@ -161,6 +163,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "awq",
+    "src": "03-03 · 04-02",
     "term": "AWQ",
     "ko": "활성값 기반 가중치 양자화",
     "full": "Activation-aware Weight Quantization",
@@ -319,7 +322,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "qwen",
-    "src": "03-03 · 03-05 · 03-06",
+    "src": "03-03 · 03-05 · 03-06 · 04-02",
     "term": "Qwen",
     "ko": "큐웬 (Qwen 모델 계열)",
     "full": "",
@@ -348,6 +351,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "instruct-model",
+    "src": "03-03 · 04-02",
     "term": "Instruct Model",
     "ko": "지시 따르기 모델",
     "full": "",
@@ -363,7 +367,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "vllm",
-    "src": "03-03 · 03-06",
+    "src": "03-03 · 03-06 · 04-02",
     "term": "vLLM",
     "ko": "브이엘엘엠 (GPU 추론 서버 엔진)",
     "full": "",
@@ -508,6 +512,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "max-tokens",
+    "src": "03-03 · 04-02",
     "term": "max_tokens",
     "ko": "출력 한도",
     "full": "",
@@ -768,6 +773,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "regression-test",
+    "src": "03-03 · 04-02",
     "term": "Regression Test",
     "ko": "회귀 테스트",
     "full": "",
@@ -952,6 +958,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "de-identification",
+    "src": "03-03 · 04-02",
     "term": "De-identification",
     "ko": "비식별화 (개인 정보 가리기)",
     "full": "",
