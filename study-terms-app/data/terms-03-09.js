@@ -279,6 +279,7 @@ addSection('03-09', "AI 적용 지점과 PoC", [
   },
   {
     "id": "structured-output",
+    "src": "03-09 · 04-03",
     "term": "Structured Output",
     "ko": "구조화 출력",
     "full": "",

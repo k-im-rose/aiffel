@@ -95,7 +95,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "message-roles",
-    "src": "04-01 · 04-02",
+    "src": "04-01 · 04-02 · 04-03",
     "term": "system / user / assistant",
     "ko": "메시지 역할",
     "full": "",
@@ -141,6 +141,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "prompt-injection",
+    "src": "04-01 · 04-03",
     "term": "Prompt Injection",
     "ko": "프롬프트 인젝션",
     "full": "",
@@ -156,7 +157,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "rag",
-    "src": "04-01 · 04-02",
+    "src": "04-01 · 04-02 · 04-03",
     "term": "RAG",
     "ko": "검색 증강 생성",
     "full": "Retrieval-Augmented Generation",
@@ -172,6 +173,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "context-engineering",
+    "src": "04-01 · 04-03",
     "term": "Context Engineering",
     "ko": "컨텍스트 엔지니어링",
     "full": "",

@@ -463,6 +463,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "base-url",
+    "src": "03-03 · 04-03",
     "term": "base_url",
     "ko": "기본 요청 주소",
     "full": "",
@@ -479,7 +480,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "chat-messages",
-    "src": "03-03 · 04-01",
+    "src": "03-03 · 04-01 · 04-03",
     "term": "messages (role · content)",
     "ko": "대화 메시지 형식",
     "full": "",
@@ -512,7 +513,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "max-tokens",
-    "src": "03-03 · 04-02",
+    "src": "03-03 · 04-02 · 04-03",
     "term": "max_tokens",
     "ko": "출력 한도",
     "full": "",
