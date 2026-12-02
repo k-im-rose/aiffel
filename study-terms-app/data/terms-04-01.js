@@ -63,7 +63,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "workflow-vs-agent",
-    "src": "04-01 · 04-02",
+    "src": "04-01 · 04-02 · 04-04",
     "term": "Workflow vs Agent",
     "ko": "워크플로와 에이전트",
     "full": "",
@@ -79,7 +79,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "approval-boundary",
-    "src": "04-01 · 04-02",
+    "src": "04-01 · 04-02 · 04-04",
     "term": "Approval Boundary",
     "ko": "승인 경계",
     "full": "",
@@ -173,7 +173,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "context-engineering",
-    "src": "04-01 · 04-03",
+    "src": "04-01 · 04-03 · 04-04",
     "term": "Context Engineering",
     "ko": "컨텍스트 엔지니어링",
     "full": "",

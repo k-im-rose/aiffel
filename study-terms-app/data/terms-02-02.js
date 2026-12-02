@@ -297,7 +297,7 @@ addSection('02-02', "HTML·CSS·JavaScript", [
     "id": "process",
     "term": "Process",
     "ko": "프로세스",
-    "src": "02-02",
+    "src": "02-02 · 04-04",
     "def": "실행 중인 프로그램 하나로, 독립된 메모리를 쓰는 단위."
   },
   {
