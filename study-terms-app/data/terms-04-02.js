@@ -634,6 +634,7 @@ addSection('04-02', "프롬프트 기법의 변천과 응답 평가 지표", [
   },
   {
     "id": "irm-iex",
+    "src": "04-02 · 04-04",
     "term": "irm | iex",
     "ko": "PowerShell로 설치 스크립트 받아 실행",
     "full": "Invoke-RestMethod | Invoke-Expression",

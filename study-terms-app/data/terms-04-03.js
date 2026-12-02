@@ -33,6 +33,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "tool-definition",
+    "src": "04-03 · 04-04",
     "term": "Tool Definition (name · description · input_schema)",
     "ko": "도구 정의",
     "full": "",
@@ -188,6 +189,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "deferred-tool-loading",
+    "src": "04-03 · 04-04",
     "term": "Deferred Tool Loading",
     "ko": "도구 이름만 먼저 보내기",
     "full": "",
@@ -432,6 +434,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "just-in-time-context",
+    "src": "04-03 · 04-04",
     "term": "Just-in-time Context Loading",
     "ko": "필요할 때 불러오기",
     "full": "",
@@ -447,6 +450,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "state-handoff",
+    "src": "04-03 · 04-04",
     "term": "State Management (Agent)",
     "ko": "상태 관리 (다음 요청에 넘기기)",
     "full": "",
@@ -507,6 +511,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "long-running-harness",
+    "src": "04-03 · 04-04",
     "term": "Long-running Agent Harness",
     "ko": "장기 작업 하네스 (초기화 에이전트)",
     "full": "",
