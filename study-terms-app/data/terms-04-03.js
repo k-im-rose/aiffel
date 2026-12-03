@@ -18,6 +18,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "system-prompt",
+    "src": "04-03 · 04-05",
     "term": "System Prompt",
     "ko": "시스템 프롬프트",
     "full": "",

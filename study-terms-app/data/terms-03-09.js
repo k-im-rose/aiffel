@@ -137,6 +137,7 @@ addSection('03-09', "AI 적용 지점과 PoC", [
   },
   {
     "id": "embedding-search",
+    "src": "03-09 · 04-05",
     "term": "Embedding Search",
     "ko": "임베딩 검색 (의미 검색)",
     "full": "",
@@ -169,6 +170,7 @@ addSection('03-09', "AI 적용 지점과 PoC", [
   },
   {
     "id": "l2-normalization",
+    "src": "03-09 · 04-05",
     "term": "L2 Normalization",
     "ko": "길이를 1로 맞추기 (단위 벡터 정규화)",
     "full": "",
@@ -185,6 +187,7 @@ addSection('03-09', "AI 적용 지점과 PoC", [
   },
   {
     "id": "vector-database",
+    "src": "03-09 · 04-05",
     "term": "Vector Database",
     "ko": "벡터 데이터베이스",
     "full": "",
@@ -216,6 +219,7 @@ addSection('03-09', "AI 적용 지점과 PoC", [
   },
   {
     "id": "top-k",
+    "src": "03-09 · 04-05",
     "term": "Top-k",
     "ko": "상위 k개",
     "full": "",
@@ -232,6 +236,7 @@ addSection('03-09', "AI 적용 지점과 PoC", [
   },
   {
     "id": "score-threshold",
+    "src": "03-09 · 04-05",
     "term": "Score Threshold",
     "ko": "점수 임계값 (없다고 답하기)",
     "full": "",
