@@ -318,6 +318,7 @@ addSection('04-02', "프롬프트 기법의 변천과 응답 평가 지표", [
   },
   {
     "id": "temperature",
+    "src": "04-02 · 04-05",
     "term": "Temperature",
     "ko": "온도 (무작위성 설정)",
     "full": "",
@@ -396,6 +397,7 @@ addSection('04-02', "프롬프트 기법의 변천과 응답 평가 지표", [
   },
   {
     "id": "llm-as-judge",
+    "src": "04-02 · 04-05",
     "term": "LLM-as-a-Judge",
     "ko": "모델을 채점자로 쓰기",
     "full": "Large Language Model as a Judge",

@@ -157,7 +157,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "rag",
-    "src": "04-01 · 04-02 · 04-03",
+    "src": "04-01 · 04-02 · 04-03 · 04-05",
     "term": "RAG",
     "ko": "검색 증강 생성",
     "full": "Retrieval-Augmented Generation",

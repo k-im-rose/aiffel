@@ -232,7 +232,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "confidence-threshold",
-    "src": "03-04 · 03-08 · 03-09",
+    "src": "03-04 · 03-08 · 03-09 · 04-05",
     "term": "Confidence Threshold",
     "ko": "신뢰도 임계값",
     "full": "",
