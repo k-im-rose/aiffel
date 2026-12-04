@@ -731,6 +731,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "gemini-cli",
+    "src": "04-03 · 05-01",
     "term": "Gemini CLI",
     "ko": "제미나이 CLI",
     "full": "Gemini Command Line Interface",
@@ -776,6 +777,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "opencode",
+    "src": "04-03 · 05-01",
     "term": "OpenCode",
     "ko": "오픈코드",
     "full": "",
