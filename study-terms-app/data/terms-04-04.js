@@ -32,6 +32,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "n8n",
+    "src": "04-04 · 05-01",
     "term": "n8n",
     "ko": "엔에잇엔 (워크플로 자동화 도구)",
     "full": "nodemation (node + automation)",
@@ -47,6 +48,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "workflow-node",
+    "src": "04-04 · 05-01",
     "term": "Node (Workflow)",
     "ko": "노드 (워크플로 작업 단위)",
     "full": "",
@@ -62,6 +64,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "manual-trigger",
+    "src": "04-04 · 05-01",
     "term": "Manual Trigger",
     "ko": "수동 실행 (실행 버튼으로 시작)",
     "full": "",
@@ -77,6 +80,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "n8n-executions",
+    "src": "04-04 · 05-01",
     "term": "Executions (n8n)",
     "ko": "실행 기록 (Executions)",
     "full": "",
