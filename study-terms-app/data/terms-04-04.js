@@ -176,6 +176,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "openclaw",
+    "src": "04-04 · 05-02",
     "term": "OpenClaw",
     "ko": "오픈클로 (내 컴퓨터에서 도는 개인 에이전트)",
     "full": "",
@@ -191,6 +192,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "agent-gateway",
+    "src": "04-04 · 05-02",
     "term": "Gateway (Agent)",
     "ko": "게이트웨이 (에이전트 연결 관리자)",
     "full": "",
@@ -490,6 +492,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "pairing",
+    "src": "04-04 · 05-02",
     "term": "Pairing (DM Policy)",
     "ko": "페어링 (처음 보낸 계정 승인)",
     "full": "",
