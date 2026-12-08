@@ -47,7 +47,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "swe-bench-verified",
-    "src": "04-01 · 04-02",
+    "src": "04-01 · 04-02 · 05-02",
     "term": "SWE-bench Verified",
     "ko": "SWE-bench 검증판",
     "full": "Software Engineering benchmark",
@@ -141,7 +141,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "prompt-injection",
-    "src": "04-01 · 04-03",
+    "src": "04-01 · 04-03 · 05-02",
     "term": "Prompt Injection",
     "ko": "프롬프트 인젝션",
     "full": "",
@@ -157,7 +157,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "rag",
-    "src": "04-01 · 04-02 · 04-03 · 04-05",
+    "src": "04-01 · 04-02 · 04-03 · 04-05 · 05-02",
     "term": "RAG",
     "ko": "검색 증강 생성",
     "full": "Retrieval-Augmented Generation",
@@ -237,7 +237,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "reflexion",
-    "src": "04-01 · 04-02",
+    "src": "04-01 · 04-02 · 05-02",
     "term": "Reflexion",
     "ko": "리플렉션 (실패 기록 기법)",
     "full": "",
