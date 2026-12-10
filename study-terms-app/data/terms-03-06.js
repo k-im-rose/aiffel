@@ -155,7 +155,7 @@ addSection('03-06', "멀티모달과 음성 AI", [
   },
   {
     "id": "stt",
-    "src": "03-06 · 03-09",
+    "src": "03-06 · 03-09 · 05-04",
     "term": "STT (ASR)",
     "ko": "음성 인식 (받아쓰기)",
     "full": "Speech-to-Text / Automatic Speech Recognition",
@@ -171,6 +171,7 @@ addSection('03-06', "멀티모달과 음성 AI", [
   },
   {
     "id": "tts",
+    "src": "03-06 · 05-04",
     "term": "TTS",
     "ko": "음성 합성",
     "full": "Text-to-Speech",

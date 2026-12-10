@@ -63,7 +63,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "workflow-vs-agent",
-    "src": "04-01 · 04-02 · 04-04 · 05-01",
+    "src": "04-01 · 04-02 · 04-04 · 05-01 · 05-03",
     "term": "Workflow vs Agent",
     "ko": "워크플로와 에이전트",
     "full": "",
@@ -141,7 +141,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "prompt-injection",
-    "src": "04-01 · 04-03 · 05-02",
+    "src": "04-01 · 04-03 · 05-02 · 05-04",
     "term": "Prompt Injection",
     "ko": "프롬프트 인젝션",
     "full": "",
@@ -301,6 +301,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "claude-agent-sdk",
+    "src": "04-01 · 05-03",
     "term": "Claude Agent SDK",
     "ko": "클로드 에이전트 SDK",
     "full": "Software Development Kit",
@@ -318,6 +319,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "agent-sdk-options",
+    "src": "04-01 · 05-03",
     "term": "ClaudeAgentOptions",
     "ko": "에이전트 실행 옵션 (tools·setting_sources·max_turns)",
     "full": "",
@@ -333,6 +335,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "venv",
+    "src": "04-01 · 05-03",
     "term": "venv (virtual environment)",
     "ko": "파이썬 가상환경",
     "full": "virtual environment",

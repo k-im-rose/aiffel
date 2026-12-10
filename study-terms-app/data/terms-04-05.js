@@ -423,6 +423,7 @@ addSection('04-05', "RAG 챗봇 만들기·배포·평가", [
   },
   {
     "id": "self-judge-limit",
+    "src": "04-05 · 05-03",
     "term": "Self-judging Limit",
     "ko": "같은 모델이 답하고 채점하는 한계",
     "full": "",
@@ -438,6 +439,7 @@ addSection('04-05', "RAG 챗봇 만들기·배포·평가", [
   },
   {
     "id": "rubric",
+    "src": "04-05 · 05-03",
     "term": "Rubric",
     "ko": "루브릭 (채점 기준표)",
     "full": "",
@@ -468,6 +470,7 @@ addSection('04-05', "RAG 챗봇 만들기·배포·평가", [
   },
   {
     "id": "controlled-experiment",
+    "src": "04-05 · 05-03",
     "term": "Change One Variable at a Time",
     "ko": "한 번에 하나만 바꾸기 (통제 실험)",
     "full": "",

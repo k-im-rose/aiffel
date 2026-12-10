@@ -110,6 +110,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "error-propagation",
+    "src": "03-04 · 05-03",
     "term": "Error Propagation",
     "ko": "오류 전파",
     "full": "",
@@ -584,7 +585,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "reproducibility",
-    "src": "03-04 · 03-05 · 04-02",
+    "src": "03-04 · 03-05 · 04-02 · 05-03",
     "term": "Reproducibility",
     "ko": "재현성",
     "full": "",
