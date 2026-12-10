@@ -17,6 +17,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "tool-call-log",
+    "src": "04-04 · 05-04",
     "term": "Tool Call Log",
     "ko": "도구 호출 기록",
     "full": "",
@@ -176,7 +177,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "openclaw",
-    "src": "04-04 · 05-02",
+    "src": "04-04 · 05-02 · 05-04",
     "term": "OpenClaw",
     "ko": "오픈클로 (내 컴퓨터에서 도는 개인 에이전트)",
     "full": "",
@@ -192,7 +193,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "agent-gateway",
-    "src": "04-04 · 05-02",
+    "src": "04-04 · 05-02 · 05-04",
     "term": "Gateway (Agent)",
     "ko": "게이트웨이 (에이전트 연결 관리자)",
     "full": "",
@@ -210,6 +211,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "control-ui",
+    "src": "04-04 · 05-04",
     "term": "Control UI (Dashboard)",
     "ko": "컨트롤 UI (브라우저 대시보드)",
     "full": "",
@@ -241,6 +243,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "onboarding",
+    "src": "04-04 · 05-04",
     "term": "Onboarding",
     "ko": "온보딩 (처음 설정 안내)",
     "full": "",
@@ -257,6 +260,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "daemon",
+    "src": "04-04 · 05-04",
     "term": "Daemon",
     "ko": "데몬 (뒤에서 계속 도는 서비스)",
     "full": "",
@@ -273,6 +277,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "doctor-command",
+    "src": "04-04 · 05-04",
     "term": "doctor (Diagnostic Command)",
     "ko": "닥터 (설치 진단 명령)",
     "full": "",
@@ -290,6 +295,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "chat-session",
+    "src": "04-04 · 05-04",
     "term": "Session (Main / Incognito)",
     "ko": "대화 세션 (일반·비공개)",
     "full": "",
@@ -305,6 +311,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "conversation-store",
+    "src": "04-04 · 05-04",
     "term": "Session Store",
     "ko": "대화 저장소",
     "full": "",
@@ -351,6 +358,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "config-profile",
+    "src": "04-04 · 05-04",
     "term": "Profile (Config)",
     "ko": "프로필 (설정 묶음)",
     "full": "",
@@ -397,6 +405,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "npm-global-install",
+    "src": "04-04 · 05-04",
     "term": "npm install -g",
     "ko": "전역 설치",
     "full": "global",
@@ -446,6 +455,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "shell-history",
+    "src": "04-04 · 05-04",
     "term": "Shell History",
     "ko": "명령 이력 (셸 히스토리)",
     "full": "",
@@ -461,6 +471,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "messaging-channel",
+    "src": "04-04 · 05-04",
     "term": "Channel (Agent Messaging)",
     "ko": "채널 (메시지 서비스 연결)",
     "full": "",
@@ -477,6 +488,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "telegram-botfather",
+    "src": "04-04 · 05-04",
     "term": "Telegram Bot / BotFather",
     "ko": "텔레그램 봇과 봇파더",
     "full": "",
@@ -492,7 +504,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "pairing",
-    "src": "04-04 · 05-02",
+    "src": "04-04 · 05-02 · 05-04",
     "term": "Pairing (DM Policy)",
     "ko": "페어링 (처음 보낸 계정 승인)",
     "full": "",

@@ -83,7 +83,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "agent-memory",
-    "src": "04-03 · 05-02 · 05-03",
+    "src": "04-03 · 05-02 · 05-03 · 05-04",
     "term": "Memory (Agent)",
     "ko": "메모리 (다음 요청에 넘기는 기억)",
     "full": "",
@@ -303,6 +303,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "indirect-prompt-injection",
+    "src": "04-03 · 05-04",
     "term": "Indirect Prompt Injection",
     "ko": "간접 프롬프트 인젝션",
     "full": "",
@@ -547,6 +548,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "loop-command",
+    "src": "04-03 · 05-04",
     "term": "/loop",
     "ko": "예약 반복 실행",
     "full": "",

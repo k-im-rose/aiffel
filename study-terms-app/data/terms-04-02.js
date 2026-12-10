@@ -167,7 +167,7 @@ addSection('04-02', "프롬프트 기법의 변천과 응답 평가 지표", [
   },
   {
     "id": "multi-agent",
-    "src": "04-02 · 05-03",
+    "src": "04-02 · 05-03 · 05-04",
     "term": "Multi-agent System",
     "ko": "다중 에이전트",
     "full": "",

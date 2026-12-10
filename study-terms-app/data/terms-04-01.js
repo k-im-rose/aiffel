@@ -141,7 +141,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "prompt-injection",
-    "src": "04-01 · 04-03 · 05-02",
+    "src": "04-01 · 04-03 · 05-02 · 05-04",
     "term": "Prompt Injection",
     "ko": "프롬프트 인젝션",
     "full": "",

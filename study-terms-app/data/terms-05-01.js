@@ -319,6 +319,7 @@ addSection('05-01', "반복 업무 자동화와 n8n 워크플로", [
   },
   {
     "id": "credential",
+    "src": "05-01 · 05-04",
     "term": "Credential (n8n)",
     "ko": "자격 증명",
     "full": "",
@@ -334,6 +335,7 @@ addSection('05-01', "반복 업무 자동화와 n8n 워크플로", [
   },
   {
     "id": "oauth2",
+    "src": "05-01 · 05-04",
     "term": "OAuth2",
     "ko": "오오스2 (계정 접근 허락 방식)",
     "full": "Open Authorization 2.0",
