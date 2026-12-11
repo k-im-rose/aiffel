@@ -34,7 +34,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "tool-definition",
-    "src": "04-03 · 04-04",
+    "src": "04-03 · 04-04 · 05-05",
     "term": "Tool Definition (name · description · input_schema)",
     "ko": "도구 정의",
     "full": "",
@@ -51,7 +51,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "json-schema",
-    "src": "04-03 · 05-03",
+    "src": "04-03 · 05-03 · 05-05",
     "term": "JSON Schema",
     "ko": "JSON 스키마",
     "full": "",
@@ -147,6 +147,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "ctrl-o-transcript",
+    "src": "04-03 · 05-05",
     "term": "Ctrl + O (Claude Code)",
     "ko": "자세한 기록 보기",
     "full": "",
@@ -208,6 +209,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "skill-md",
+    "src": "04-03 · 05-05",
     "term": "SKILL.md (name · description)",
     "ko": "스킬 파일 형식",
     "full": "",
@@ -657,6 +659,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "folder-trust",
+    "src": "04-03 · 05-05",
     "term": "Workspace Trust Prompt",
     "ko": "폴더 신뢰 확인",
     "full": "",
