@@ -17,7 +17,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "tool-call-log",
-    "src": "04-04 · 05-04",
+    "src": "04-04 · 05-04 · 05-05",
     "term": "Tool Call Log",
     "ko": "도구 호출 기록",
     "full": "",
@@ -112,6 +112,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "mcp-server-url-token",
+    "src": "04-04 · 05-05",
     "term": "MCP Server URL / Access Token",
     "ko": "MCP 서버 주소와 접근 토큰",
     "full": "",
@@ -127,6 +128,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "claude-mcp-add",
+    "src": "04-04 · 05-05",
     "term": "claude mcp add / claude mcp list",
     "ko": "MCP 서버 연결 명령",
     "full": "",
@@ -144,6 +146,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "mcp-command",
+    "src": "04-04 · 05-05",
     "term": "/mcp",
     "ko": "연결된 MCP 도구 보기",
     "full": "",
