@@ -34,7 +34,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "tool-definition",
-    "src": "04-03 · 04-04 · 05-05",
+    "src": "04-03 · 04-04 · 05-05 · 05-06",
     "term": "Tool Definition (name · description · input_schema)",
     "ko": "도구 정의",
     "full": "",
@@ -51,7 +51,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "json-schema",
-    "src": "04-03 · 05-03 · 05-05",
+    "src": "04-03 · 05-03 · 05-05 · 05-06",
     "term": "JSON Schema",
     "ko": "JSON 스키마",
     "full": "",
@@ -785,7 +785,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "opencode",
-    "src": "04-03 · 05-01 · 05-02 · 05-03",
+    "src": "04-03 · 05-01 · 05-02 · 05-03 · 05-06",
     "term": "OpenCode",
     "ko": "오픈코드",
     "full": "",

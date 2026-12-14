@@ -63,6 +63,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "parsing",
+    "src": "03-04 · 05-06",
     "term": "Parsing",
     "ko": "파싱 (구조로 풀어 읽기)",
     "full": "",
@@ -538,7 +539,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "csv",
-    "src": "03-04 · 03-05 · 03-08",
+    "src": "03-04 · 03-05 · 03-08 · 05-06",
     "term": "CSV",
     "ko": "쉼표로 구분한 표 파일",
     "full": "Comma-Separated Values",
@@ -571,6 +572,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "manifest",
+    "src": "03-04 · 05-06",
     "term": "manifest.json",
     "ko": "실행 기록 파일 (매니페스트)",
     "full": "",
@@ -585,7 +587,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "reproducibility",
-    "src": "03-04 · 03-05 · 04-02 · 05-03",
+    "src": "03-04 · 03-05 · 04-02 · 05-03 · 05-06",
     "term": "Reproducibility",
     "ko": "재현성",
     "full": "",

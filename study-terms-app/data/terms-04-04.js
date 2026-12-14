@@ -17,7 +17,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "tool-call-log",
-    "src": "04-04 · 05-04 · 05-05",
+    "src": "04-04 · 05-04 · 05-05 · 05-06",
     "term": "Tool Call Log",
     "ko": "도구 호출 기록",
     "full": "",
@@ -298,7 +298,7 @@ addSection('04-04', "n8n·OpenClaw로 실행 기록 읽기", [
   },
   {
     "id": "chat-session",
-    "src": "04-04 · 05-04",
+    "src": "04-04 · 05-04 · 05-06",
     "term": "Session (Main / Incognito)",
     "ko": "대화 세션 (일반·비공개)",
     "full": "",

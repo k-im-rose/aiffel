@@ -79,7 +79,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "approval-boundary",
-    "src": "04-01 · 04-02 · 04-04 · 05-01",
+    "src": "04-01 · 04-02 · 04-04 · 05-01 · 05-06",
     "term": "Approval Boundary",
     "ko": "승인 경계",
     "full": "",

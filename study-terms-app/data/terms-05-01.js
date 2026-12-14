@@ -381,6 +381,7 @@ addSection('05-01', "반복 업무 자동화와 n8n 워크플로", [
   },
   {
     "id": "hitl",
+    "src": "05-01 · 05-06",
     "term": "HITL",
     "ko": "사람 승인 (사람이 고리 안에 있기)",
     "full": "Human-in-the-loop",
@@ -396,6 +397,7 @@ addSection('05-01', "반복 업무 자동화와 n8n 워크플로", [
   },
   {
     "id": "mutating-tool",
+    "src": "05-01 · 05-06",
     "term": "Mutating Tool",
     "ko": "변경 도구 (바깥 상태를 바꾸는 도구)",
     "full": "",
