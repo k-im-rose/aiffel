@@ -2,6 +2,7 @@
 addSection('04-05', "RAG 챗봇 만들기·배포·평가", [
   {
     "id": "acceptance-criteria",
+    "src": "04-05 · 05-06",
     "term": "Acceptance Criteria",
     "ko": "수용 기준",
     "full": "",
@@ -470,7 +471,7 @@ addSection('04-05', "RAG 챗봇 만들기·배포·평가", [
   },
   {
     "id": "controlled-experiment",
-    "src": "04-05 · 05-03",
+    "src": "04-05 · 05-03 · 05-06",
     "term": "Change One Variable at a Time",
     "ko": "한 번에 하나만 바꾸기 (통제 실험)",
     "full": "",

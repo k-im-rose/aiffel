@@ -288,7 +288,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "ollama",
-    "src": "03-03 · 03-06 · 04-05 · 05-04",
+    "src": "03-03 · 03-06 · 04-05 · 05-04 · 05-06",
     "term": "Ollama",
     "ko": "올라마",
     "full": "",
@@ -592,6 +592,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "llm-provider",
+    "src": "03-03 · 05-06",
     "term": "LLM Provider",
     "ko": "LLM 제공자",
     "full": "Large Language Model Provider",
@@ -699,7 +700,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "log",
-    "src": "03-03 · 04-04 · 05-01 · 05-02",
+    "src": "03-03 · 04-04 · 05-01 · 05-02 · 05-06",
     "term": "Log",
     "ko": "로그 (실행 기록)",
     "full": "",
@@ -778,7 +779,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "regression-test",
-    "src": "03-03 · 04-02",
+    "src": "03-03 · 04-02 · 05-06",
     "term": "Regression Test",
     "ko": "회귀 테스트",
     "full": "",
