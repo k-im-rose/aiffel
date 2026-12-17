@@ -63,7 +63,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "workflow-vs-agent",
-    "src": "04-01 · 04-02 · 04-04 · 05-01 · 05-03",
+    "src": "04-01 · 04-02 · 04-04 · 05-01 · 05-03 · 06-01",
     "term": "Workflow vs Agent",
     "ko": "워크플로와 에이전트",
     "full": "",
@@ -157,7 +157,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "rag",
-    "src": "04-01 · 04-02 · 04-03 · 04-05 · 05-02",
+    "src": "04-01 · 04-02 · 04-03 · 04-05 · 05-02 · 06-01",
     "term": "RAG",
     "ko": "검색 증강 생성",
     "full": "Retrieval-Augmented Generation",
@@ -301,7 +301,7 @@ addSection('04-01', "프롬프트 엔지니어링이란?", [
   },
   {
     "id": "claude-agent-sdk",
-    "src": "04-01 · 05-03",
+    "src": "04-01 · 05-03 · 06-01",
     "term": "Claude Agent SDK",
     "ko": "클로드 에이전트 SDK",
     "full": "Software Development Kit",

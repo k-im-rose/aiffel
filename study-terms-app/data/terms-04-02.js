@@ -167,7 +167,7 @@ addSection('04-02', "프롬프트 기법의 변천과 응답 평가 지표", [
   },
   {
     "id": "multi-agent",
-    "src": "04-02 · 05-03 · 05-04",
+    "src": "04-02 · 05-03 · 05-04 · 06-01",
     "term": "Multi-agent System",
     "ko": "다중 에이전트",
     "full": "",
@@ -183,6 +183,7 @@ addSection('04-02', "프롬프트 기법의 변천과 응답 평가 지표", [
   },
   {
     "id": "prompt-chaining",
+    "src": "04-02 · 06-01",
     "term": "Prompt Chaining",
     "ko": "연결된 흐름 (프롬프트 체이닝)",
     "full": "",
@@ -198,6 +199,7 @@ addSection('04-02', "프롬프트 기법의 변천과 응답 평가 지표", [
   },
   {
     "id": "evaluator-loop",
+    "src": "04-02 · 06-01",
     "term": "Check-and-Revise Loop",
     "ko": "검사·수정 루프",
     "full": "",

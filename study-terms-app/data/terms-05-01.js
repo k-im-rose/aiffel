@@ -17,6 +17,7 @@ addSection('05-01', "반복 업무 자동화와 n8n 워크플로", [
   },
   {
     "id": "workflow-graph",
+    "src": "05-01 · 06-01",
     "term": "Graph (Workflow)",
     "ko": "그래프 (연결 설계도)",
     "full": "",
@@ -62,6 +63,7 @@ addSection('05-01', "반복 업무 자동화와 n8n 워크플로", [
   },
   {
     "id": "observability",
+    "src": "05-01 · 06-01",
     "term": "Observability",
     "ko": "관측 (과정을 되짚어 보기)",
     "full": "",
@@ -397,7 +399,7 @@ addSection('05-01', "반복 업무 자동화와 n8n 워크플로", [
   },
   {
     "id": "mutating-tool",
-    "src": "05-01 · 05-06",
+    "src": "05-01 · 05-06 · 06-01",
     "term": "Mutating Tool",
     "ko": "변경 도구 (바깥 상태를 바꾸는 도구)",
     "full": "",
