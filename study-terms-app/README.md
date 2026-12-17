@@ -202,6 +202,10 @@ npm start
 
 작업 순서대로 정리했다. 자세한 내용은 [커밋 기록](https://github.com/k-im-rose/aiffel/commits/main/study-terms-app)에 있다.
 
+### 2026-12-17 · 용어가 1000개까지만 보이던 문제 수정
+
+- Supabase(PostgREST)가 한 번에 최대 1000행만 돌려주어, 1000개를 넘긴 뒤의 용어(05-06 후반·05-08·06-01)가 화면에 나오지 않았다. `server/store/supabase.js`의 용어·내 설명 목록 조회를 1000행씩 나눠 끝까지 모으도록 고쳤다.
+
 ### 2026-12-17 · 06-01 용어 44개 추가 (1186개)
 
 - 새 섹션 '06-01 LangGraph로 에이전트 워크플로 설계하기'(WORD 1143~1186): State·Node·Edge·START/END·부분 업데이트, 조건부 엣지와 라우터 함수, 리듀서와 InvalidUpdateError, @tool·ToolNode·bind_tools·create_agent, 라우팅·병렬화·Send·평가자-최적화자 패턴, GraphRecursionError, LangSmith 등.

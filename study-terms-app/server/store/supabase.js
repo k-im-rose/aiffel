@@ -17,6 +17,17 @@ function check({ data, error }) {
   return data;
 }
 
+// Supabase(PostgREST)는 한 번에 최대 1000행만 돌려준다. 1000행씩 나눠 끝까지 모은다
+const PAGE = 1000;
+async function selectAll(makeQuery) {
+  const all = [];
+  for (let from = 0; ; from += PAGE) {
+    const rows = check(await makeQuery().range(from, from + PAGE - 1));
+    all.push(...rows);
+    if (rows.length < PAGE) return all;
+  }
+}
+
 function createStore() {
   const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
@@ -34,7 +45,7 @@ function createStore() {
     },
 
     async listTerms() {
-      return check(await sb.from('terms').select('*').order('position'));
+      return selectAll(() => sb.from('terms').select('*').order('position'));
     },
 
     async termExists(id) {
@@ -42,7 +53,7 @@ function createStore() {
     },
 
     async listNotes(owner) {
-      return check(await sb.from('notes').select('term_id, mine, status, updated_at').eq('owner_id', owner));
+      return selectAll(() => sb.from('notes').select('term_id, mine, status, updated_at').eq('owner_id', owner).order('term_id'));
     },
 
     async upsertNote(owner, termId, { mine, status }) {
@@ -62,7 +73,7 @@ function createStore() {
 
     // 로그인할 때: 이 기기의 기록을 계정으로 옮긴다. 계정에 이미 있는 용어는 계정 쪽을 남긴다
     async mergeNotes(from, to) {
-      const rows = check(await sb.from('notes').select('term_id, mine, status, updated_at').eq('owner_id', from));
+      const rows = await selectAll(() => sb.from('notes').select('term_id, mine, status, updated_at').eq('owner_id', from).order('term_id'));
       if (rows.length) {
         check(await sb.from('notes').upsert(rows.map((r) => ({ ...r, owner_id: to })), { onConflict: 'owner_id,term_id', ignoreDuplicates: true }));
         check(await sb.from('notes').delete().eq('owner_id', from));
