@@ -592,7 +592,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "llm-provider",
-    "src": "03-03 · 05-06",
+    "src": "03-03 · 05-06 · 06-01",
     "term": "LLM Provider",
     "ko": "LLM 제공자",
     "full": "Large Language Model Provider",
@@ -886,7 +886,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "latency",
-    "src": "03-03 · 03-06 · 03-07 · 04-05",
+    "src": "03-03 · 03-06 · 03-07 · 04-05 · 06-01",
     "term": "Latency",
     "ko": "지연 시간 (응답 시간)",
     "full": "",
@@ -933,7 +933,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "human-review",
-    "src": "03-03 · 03-04 · 03-09 · 05-01",
+    "src": "03-03 · 03-04 · 03-09 · 05-01 · 06-01",
     "term": "Human Review",
     "ko": "사람 검토",
     "full": "",
