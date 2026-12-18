@@ -12,6 +12,7 @@
 | 코드 리뷰 — castlegyun님의 Todo 앱 (ART 리뷰) | https://github.com/castlegyun/todo-app/pull/1 (합쳐짐) | [reviews/castlegyun-todo-app/](reviews/castlegyun-todo-app) |
 | 아, 그게 뭐더라? — 내 말로 설명하며 외우는 용어 사전 겸 암기장 (Main Quest 01) | https://k-im-rose.github.io/aiffel/study-terms-app/ (→ https://aiffel-study-terms.onrender.com 로 넘어감) | [study-terms-app/](study-terms-app) |
 | 내 업무를 맡길 안내판 만들기 — `CLAUDE.md`로 요청에 맞는 규칙 파일을 읽게 하고, 안내판 없는 복사본과 비교 (04-03) | (실습이라 사이트 없음) | [context-guide/](context-guide) |
+| 뉴스레터 에이전트 만들기 — 수집부터 발행까지 (LangGraph 5노드 + GitHub Actions, Discord 발행) | (자동 실행이라 사이트 없음) | [newsletter-agent/](newsletter-agent) |
 
 - 저장소: https://github.com/k-im-rose/aiffel
 - 블로그(별도): https://k-im-rose.github.io/
