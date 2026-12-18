@@ -226,7 +226,7 @@ addSection('04-03', "컨텍스트 창 관리와 에이전트 안내판", [
   },
   {
     "id": "yaml",
-    "src": "04-03 · 05-03",
+    "src": "04-03 · 05-03 · 06-02",
     "term": "YAML",
     "ko": "야믈 (설정 글 형식)",
     "full": "YAML Ain't Markup Language",

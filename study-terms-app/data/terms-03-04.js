@@ -416,7 +416,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "false-positive-negative",
-    "src": "03-04 · 03-08",
+    "src": "03-04 · 03-08 · 06-02",
     "term": "False Positive / False Negative",
     "ko": "오탐 / 미탐",
     "full": "",
