@@ -232,7 +232,7 @@ BATCH = 40         # 예선에서 한 번에 비교할 기사 수
 PASS = 8           # 예선 묶음마다 통과시킬 기사 수
 TARGET = 8         # 최종으로 고를 기사 수. 논문 칸(PAPER_SLOT)을 포함한 전체 건수
 PAPER_SLOT = 1     # 논문 칸. 뉴스와 따로 골라서 하루 1건까지 넣는다 (논문이 없는 날은 뉴스로 채운다)
-EXTRA = 3          # 본선에서 TARGET보다 여유 있게 더 고르는 수. 중복과 쏠림을 코드로 거르고 남긴다
+EXTRA = 6          # 본선에서 TARGET보다 여유 있게 더 고르는 수. 같은 사건 묶기와 소스 상한으로 빠지는 만큼을 채운다
 MAX_PER_SOURCE = 3 # 최종 뉴스 중 한 소스가 차지할 수 있는 최대 건수
 
 PAPER_SOURCE = "HF Papers"
@@ -517,7 +517,9 @@ def build_embeds(day: str, articles: list) -> list:
         return [{"title": f"🗞️ {day}", "description": "오늘은 새 소식이 없습니다."}]
 
     # 첫 장은 머리말이고, 그다음부터 기사 한 건에 카드 한 장이다
-    embeds = [{"title": f"🗞️ {day} · AI 브리핑",
+    # NEWSLETTER_TEST=1이면 머리말에 [테스트]를 붙여, 채널에서 시험 발송과 정식 발송을 구분한다
+    test = " [테스트]" if os.environ.get("NEWSLETTER_TEST") == "1" else ""
+    embeds = [{"title": f"🗞️ {day} · AI 브리핑{test}",
                "description": f"오늘은 {len(articles)}건을 골랐습니다."}]
     for i, a in enumerate(articles, 1):
         mark = "📄 " if a.get("kind") == "paper" else ""        # 논문 카드는 표시를 붙인다
