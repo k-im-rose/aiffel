@@ -403,7 +403,7 @@ addSection('04-02', "프롬프트 기법의 변천과 응답 평가 지표", [
   },
   {
     "id": "llm-as-judge",
-    "src": "04-02 · 04-05 · 05-03",
+    "src": "04-02 · 04-05 · 05-03 · 06-02",
     "term": "LLM-as-a-Judge",
     "ko": "모델을 채점자로 쓰기",
     "full": "Large Language Model as a Judge",

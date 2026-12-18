@@ -487,6 +487,7 @@ addSection('04-05', "RAG 챗봇 만들기·배포·평가", [
   },
   {
     "id": "github-actions",
+    "src": "04-05 · 06-02",
     "term": "GitHub Actions",
     "ko": "깃허브 액션 (자동 실행 워크플로)",
     "full": "",
