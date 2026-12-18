@@ -239,12 +239,18 @@ PAPER_SOURCE = "HF Papers"
 # 발행자가 직접 낸 원문 소식. 글이 하루 1~3건뿐이라 예선에서 한국 매체 수십 건과 경쟁하면 묻히므로 예선을 건너뛰고 본선에 바로 들어간다
 OFFICIAL_SOURCES = {"OpenAI", "Google AI", "Anthropic", "Claude Blog", "Claude Changelog"}
 
+# 해외 소식 칸. 한국 소스가 후보의 약 70%라서 가만두면 해외 기사가 본선 순위에서 밀린다
+# 해외 후보끼리만 비교해 상위 MIN_OVERSEAS건을 먼저 확보한다. 해외 후보가 기준에 못 미치면 못 채워도 된다
+OVERSEAS_SOURCES = OFFICIAL_SOURCES | {"TechCrunch", "The Verge"}
+MIN_OVERSEAS = 2
+
 # 무엇을 중요하게 볼지 정하는 기준. 예선과 본선이 같은 기준을 쓴다
 CRITERIA = ("독자는 AI를 실제로 쓰는 사람들입니다(업무에 쓰는 직장인, 개발자, 학생 포함). 알고 싶은 것은 세 가지입니다.\n"
             "- AI의 큰 흐름이 어디로 가는가: 새 모델·제품 출시, 업계 방향, 규제\n"
             "- 내가 하던 업무가 더 쉬워지거나 달라지는가\n"
             "- 내가 쓰는 요금제, 구독, API의 가격·한도·정책이 바뀌어 이득이나 불리함이 생기는가\n"
             "한국의 AI 제품 출시와 이슈도 중요합니다.\n"
+            "AI 오남용, 개인정보·보안, 안전 이슈 중 일반 사용자에게 영향이 있는 소식도 포함합니다.\n"
             "논문은 읽고 '내 일이나 내가 쓰는 도구에서 달라질 점'을 한 문장으로 말할 수 있을 때만 고르세요. "
             "방법론이나 벤치마크 수치만 다룬 논문은 고르지 마세요.\n"
             "버릴 것: 발표 예정이나 로드맵만 있는 소식, 업무 협약, 투자 유치, 수상, "
@@ -377,11 +383,21 @@ def select(s: Brief) -> dict:
     pool = official + survivors
     finals, dropped = [], []
     if pool:
-        candidates, dup_dropped = dedupe_events(ask_picks(pool, news_target + EXTRA))
+        ranked = ask_picks(pool, news_target + EXTRA)
+        # 해외 칸: 해외 후보끼리만 비교해 뽑은 기사를 후보 맨 앞에 둔다. 같은 사건이면 해외 기사가 남는다
+        overseas_pool = [it for it in pool if it["source"] in OVERSEAS_SOURCES]
+        forced = ask_picks(overseas_pool, MIN_OVERSEAS, allow_none=True) if overseas_pool else []
+        forced_urls = {it["url"] for it in forced}
+        candidates = forced + [it for it in ranked if it["url"] not in forced_urls]
+        candidates, dup_dropped = dedupe_events(candidates)
         finals, dropped = limit_final(candidates, news_target, MAX_PER_SOURCE)
+        # 카드 순서는 본선 순위를 따른다. 해외 칸으로 들어온 기사 중 본선 순위에 없던 것은 뒤로 간다
+        order = {it["url"]: r for r, it in enumerate(ranked)}
+        finals.sort(key=lambda it: order.get(it["url"], len(order)))
         dropped = dup_dropped + dropped
 
-    log = [f"② 선별   {len(items)} → 뉴스 {len(survivors)}(예선) + {len(official)}(공식) → {len(finals)}건 + 논문 {len(paper_picks)}건"]
+    overseas_n = sum(it["source"] in OVERSEAS_SOURCES for it in finals)
+    log = [f"② 선별   {len(items)} → 뉴스 {len(survivors)}(예선) + {len(official)}(공식) → {len(finals)}건(해외 {overseas_n}) + 논문 {len(paper_picks)}건"]
     log += [f"   제외 {d}" for d in dropped]
     return {"picked": finals + paper_picks, "log": log}
 
