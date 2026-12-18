@@ -72,6 +72,7 @@ python newsletter.py
 | `DISCORD_WEBHOOK_URL` | (없음) | 없으면 보내지 않고 내용만 출력합니다. |
 | `NEWSLETTER_HOURS` | `168` | 최근 몇 시간의 기사를 모을지. 기본값은 최근 일주일치입니다. |
 | `DRY_RUN` | `1` | `0`일 때만 실제로 보냅니다. |
+| `NEWSLETTER_TEST` | (없음) | `1`이면 머리말에 `[테스트]`를 붙여 시험 발송과 정식 발송을 구분합니다. |
 
 ## 한계
 

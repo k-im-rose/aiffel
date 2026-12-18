@@ -7,7 +7,7 @@
 필요한 환경 변수
     OPENAI_API_KEY       선별·작성·검수에 쓰는 OpenAI 키 (코드에 적지 않는다)
     DISCORD_WEBHOOK_URL  발행할 Discord 웹훅 주소 (코드에 적지 않는다)
-    NEWSLETTER_HOURS     최근 몇 시간의 기사를 모을지 (기본 168 = 최근 일주일)
+    NEWSLETTER_HOURS     최근 몇 시간의 기사를 모을지 (기본 24 = 최근 하루)
     DRY_RUN              "0"일 때만 실제로 보낸다 (그 외에는 내용만 출력)
 """
 
@@ -16,6 +16,7 @@ import operator
 import os
 import re
 from collections import Counter
+from itertools import zip_longest
 from datetime import datetime, timedelta, timezone
 from typing import Annotated, TypedDict
 
@@ -39,7 +40,7 @@ MIN_SUMMARY = 60                        # 브리핑을 쓰려면 요약이 이 �
 
 MODEL = "gpt-4.1-mini"                  # 선별, 요약, 검수에 함께 쓰는 모델
 
-DEFAULT_HOURS = 168                     # 기본값은 최근 일주일치
+DEFAULT_HOURS = 24                      # 기본값은 최근 24시간. 매일 아침 실행 기준
 
 
 def llm() -> OpenAI:
@@ -91,6 +92,15 @@ SOURCES = [
     ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/"),
     ("The Verge",  "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
     ("AI타임스",    "https://www.aitimes.com/rss/allArticle.xml"),
+    # 2026-12-18 측정 후 추가한 소스
+    # Anthropic은 공식 RSS가 없다. 커뮤니티가 만든 비공식 피드이므로 끊길 수 있고, 끊기면 '응답 없음'으로 로그에 남는다
+    ("Anthropic",  "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"),
+    # Claude 제품 소식은 anthropic.com/news가 아니라 Claude 블로그와 변경 기록에 올라온다 (이것도 비공식 피드)
+    ("Claude Blog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude.xml"),
+    ("Claude Changelog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude_changelog.xml"),
+    ("전자신문 AI", "https://rss.etnews.com/04046.xml"),
+    ("인공지능신문", "https://www.aitimes.kr/rss/allArticle.xml"),
+    ("GeekNews",   "https://news.hada.io/rss/news"),
 ]
 
 
@@ -171,6 +181,9 @@ def from_hf_papers(hours: int, min_upvotes: int = 10) -> list:
                      params={"limit": 50})
     r.raise_for_status()
 
+    # Daily Papers는 평일에만 올라온다. 월요일(한국 시간)에는 주말 공백을 메우려고 72시간을 본다
+    if hours <= 24 and datetime.now(KST).weekday() == 0:
+        hours = 72
     cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)
     items = []
     for x in r.json():
@@ -217,13 +230,32 @@ def collect(s: Brief) -> dict:
 
 BATCH = 40         # 예선에서 한 번에 비교할 기사 수
 PASS = 8           # 예선 묶음마다 통과시킬 기사 수
-TARGET = 5         # 최종으로 고를 기사 수
+TARGET = 8         # 최종으로 고를 기사 수. 논문 칸(PAPER_SLOT)을 포함한 전체 건수
+PAPER_SLOT = 1     # 논문 칸. 뉴스와 따로 골라서 하루 1건까지 넣는다 (논문이 없는 날은 뉴스로 채운다)
+EXTRA = 6          # 본선에서 TARGET보다 여유 있게 더 고르는 수. 같은 사건 묶기와 소스 상한으로 빠지는 만큼을 채운다
+MAX_PER_SOURCE = 3 # 최종 뉴스 중 한 소스가 차지할 수 있는 최대 건수
+
+PAPER_SOURCE = "HF Papers"
+# 발행자가 직접 낸 원문 소식. 글이 하루 1~3건뿐이라 예선에서 한국 매체 수십 건과 경쟁하면 묻히므로 예선을 건너뛰고 본선에 바로 들어간다
+OFFICIAL_SOURCES = {"OpenAI", "Google AI", "Anthropic", "Claude Blog", "Claude Changelog"}
 
 # 무엇을 중요하게 볼지 정하는 기준. 예선과 본선이 같은 기준을 쓴다
-CRITERIA = ("독자는 AI를 실제 제품에 붙이는 국내 개발팀입니다.\n"
-            "- 이번 주 일하는 방식이 바뀔 만한가\n"
-            "- 지금 쓰는 도구와 API의 가격, 한도, 정책이 실제로 변했나\n"
-            "버릴 것: 발표 예정이나 로드맵만 있는 소식, 업무 협약, 투자 유치, 수상 같은 홍보성 소식")
+CRITERIA = ("독자는 AI를 실제로 쓰는 사람들입니다(업무에 쓰는 직장인, 개발자, 학생 포함). 알고 싶은 것은 세 가지입니다.\n"
+            "- AI의 큰 흐름이 어디로 가는가: 새 모델·제품 출시, 업계 방향, 규제\n"
+            "- 내가 하던 업무가 더 쉬워지거나 달라지는가\n"
+            "- 내가 쓰는 요금제, 구독, API의 가격·한도·정책이 바뀌어 이득이나 불리함이 생기는가\n"
+            "한국의 AI 제품 출시와 이슈도 중요합니다.\n"
+            "논문은 읽고 '내 일이나 내가 쓰는 도구에서 달라질 점'을 한 문장으로 말할 수 있을 때만 고르세요. "
+            "방법론이나 벤치마크 수치만 다룬 논문은 고르지 마세요.\n"
+            "버릴 것: 발표 예정이나 로드맵만 있는 소식, 업무 협약, 투자 유치, 수상, "
+            "행사·모집·착수식 같은 홍보성 소식")
+
+# 논문은 뉴스와 같은 줄에서 비교하면 항상 지므로 따로 고르고, 기준도 따로 둔다
+PAPER_CRITERIA = ("독자는 AI를 실제로 쓰는 사람들이고 연구 전문가는 아닙니다.\n"
+                  "- 내용이 어려워도 쉽게 풀어 설명하면 'AI가 어디로 가는지' 또는 '내가 쓰는 도구에서 달라질 점'을 알 수 있는 논문\n"
+                  "- 요약만 읽고 '그래서 무엇이 달라지는지'를 한 문장으로 말할 수 있는 논문\n"
+                  "버릴 것: 수식이나 학습 방법의 개선만 다룬 논문, 벤치마크나 평가 도구를 새로 만든 논문, 특정 전문 분야에서만 쓰이는 논문\n"
+                  "기준에 맞는 논문이 없으면 억지로 고르지 말고 한 건도 고르지 마세요.")
 
 
 class Pick(BaseModel):
@@ -238,18 +270,86 @@ class Shortlist(BaseModel):
     picks: list[Pick]
 
 
-def ask_picks(items: list, n: int) -> list:
-    """기사 목록을 한 번에 보여 주고 중요한 순서대로 n건을 고르게 한다."""
+def ask_picks(items: list, n: int, criteria: str | None = None, allow_none: bool = False) -> list:
+    """기사 목록을 한 번에 보여 주고 중요한 순서대로 n건을 고르게 한다. criteria를 주지 않으면 뉴스 기준을 쓴다.
+
+    allow_none이 True이면 기준에 맞는 기사가 없을 때 비워 둘 수 있다(논문 칸).
+    """
     listing = "\n".join(f"{i}. [{it['source']}] {it['title']}" for i, it in enumerate(items))
     out = llm().chat.completions.parse(
         model=MODEL, temperature=0,
         messages=[{"role": "system", "content":
-                   f"{CRITERIA}\n\n아래 목록을 서로 비교해 중요한 순서대로 {n}건을 고르세요. "
-                   "같은 사건을 다룬 기사는 하나만 고르세요."},
+                   f"{criteria or CRITERIA}\n\n아래 목록을 서로 비교해 중요한 순서대로 {n}건을 고르세요. "
+                   "같은 사건을 다룬 기사는 하나만 고르세요."
+                   + (" 기준에 맞는 것이 없으면 적게 고르거나 한 건도 고르지 않아도 됩니다." if allow_none else "")},
                   {"role": "user", "content": listing}],
         response_format=Shortlist).choices[0].message.parsed
     # 목록에 없는 번호를 답할 수 있으므로 확인하고, 부탁한 건수까지만 쓴다
-    return [items[p.index] for p in out.picks if 0 <= p.index < len(items)][:n]
+    # 모델이 붙인 사건 이름(event)은 같은 사건 중복을 코드로 거를 때 쓰려고 기사에 함께 남긴다
+    return [{**items[p.index], "event": p.event} for p in out.picks if 0 <= p.index < len(items)][:n]
+
+
+def interleave(items: list) -> list:
+    """소스가 골고루 섞이게 돌아가며 한 건씩 꺼내 순서를 다시 만든다.
+
+    수집 결과는 소스별로 뭉쳐 있어서 그대로 40건씩 자르면 한 묶음이 한두 소스로 채워지고,
+    글이 많은 소스가 예선 자리를 차지한다. 소스 순서대로 한 건씩 번갈아 꺼내면 묶음마다 여러 소스가 경쟁한다.
+    """
+    by_source = {}
+    for it in items:
+        by_source.setdefault(it["source"], []).append(it)
+    mixed = []
+    for group in zip_longest(*by_source.values()):
+        mixed += [it for it in group if it is not None]
+    return mixed
+
+
+class EventGroups(BaseModel):
+    """같은 사건을 다루는 기사끼리 묶은 결과."""
+    groups: list[list[int]] = Field(description="같은 사건을 다루는 기사 번호끼리 묶은 목록. 혼자인 기사도 한 묶음으로 둔다")
+
+
+def dedupe_events(picks: list):
+    """같은 사건을 다룬 기사를 모델에게 묶게 해서, 묶음마다 가장 앞(순위가 높은) 기사만 남긴다.
+
+    event 이름의 글자가 같을 때만 거르면 이름을 다르게 붙인 같은 사건이 통과한다. (남긴 기사, 뺀 기사 목록)을 돌려준다.
+    """
+    if len(picks) < 2:
+        return picks, []
+    listing = "\n".join(f"{i}. [{p['source']}] {p['title']}" for i, p in enumerate(picks))
+    out = llm().chat.completions.parse(
+        model=MODEL, temperature=0,
+        messages=[{"role": "system", "content":
+                   "아래 기사 목록에서 같은 사건이나 같은 발표를 다룬 기사끼리 번호를 묶으세요. "
+                   "매체가 달라도 같은 소식이면 한 묶음입니다. 주제가 비슷할 뿐 다른 사건이면 따로 두세요."},
+                  {"role": "user", "content": listing}],
+        response_format=EventGroups).choices[0].message.parsed
+
+    drop = set()
+    for g in out.groups:
+        g = sorted(i for i in set(g) if 0 <= i < len(picks))     # 목록에 없는 번호는 버린다
+        drop.update(g[1:])                                       # 묶음에서 가장 앞 기사만 남긴다
+    kept = [p for i, p in enumerate(picks) if i not in drop]
+    return kept, [f"같은 사건 · {picks[i]['title'][:30]}" for i in sorted(drop)]
+
+
+def limit_final(picks: list, n: int, per_source: int):
+    """같은 사건과 한 소스의 쏠림을 코드로 막고 n건만 남긴다.
+
+    프롬프트로 부탁해도 지켜지지 않을 때가 있으므로, 부탁과 별개로 코드로 한 번 더 거른다.
+    (남긴 기사, 뺀 이유 목록)을 돌려준다.
+    """
+    kept, dropped, events, count = [], [], set(), Counter()
+    for it in picks:
+        if it["event"] in events:
+            dropped.append(f"같은 사건 · {it['title'][:30]}")
+        elif count[it["source"]] >= per_source:
+            dropped.append(f"{it['source']} 상한 · {it['title'][:30]}")
+        elif len(kept) < n:
+            kept.append(it)
+            events.add(it["event"])
+            count[it["source"]] += 1
+    return kept, dropped
 
 
 def select(s: Brief) -> dict:
@@ -257,15 +357,33 @@ def select(s: Brief) -> dict:
     if not items:                                  # 모은 기사가 없으면 고를 것도 없다
         return {"picked": [], "log": ["② 선별   0건"]}
 
-    # 예선: 40건씩 잘라 묶음마다 8건을 남긴다
-    survivors = []
-    for i in range(0, len(items), BATCH):
-        survivors += ask_picks(items[i:i + BATCH], PASS)
+    # 세 갈래로 나눈다: 논문은 따로 고르고, 공식 원문은 예선을 건너뛰고, 나머지 뉴스는 예선을 치른다
+    papers   = [it for it in items if it["source"] == PAPER_SOURCE]
+    official = [it for it in items if it["source"] in OFFICIAL_SOURCES]
+    news     = [it for it in items if it["source"] != PAPER_SOURCE and it["source"] not in OFFICIAL_SOURCES]
 
-    # 본선: 예선을 통과한 기사를 한 번에 비교해 5건을 고른다
-    finals = ask_picks(survivors, TARGET)
-    return {"picked": finals,
-            "log": [f"② 선별   {len(items)} → 예선 {len(survivors)} → {len(finals)}건"]}
+    # 논문 칸: 논문끼리만 비교해 PAPER_SLOT건을 고른다. kind를 달아 두면 작성·검수 노드가 논문용 규칙을 쓴다
+    paper_picks = ask_picks(papers, PAPER_SLOT, PAPER_CRITERIA, allow_none=True) if papers else []
+    paper_picks = [{**p, "kind": "paper"} for p in paper_picks]
+    news_target = TARGET - len(paper_picks)        # 논문이 없는 날은 그 칸을 뉴스로 채운다
+
+    # 예선: 소스를 섞은 뒤 40건씩 잘라 묶음마다 8건을 남긴다
+    news = interleave(news)
+    survivors = []
+    for i in range(0, len(news), BATCH):
+        survivors += ask_picks(news[i:i + BATCH], PASS)
+
+    # 본선: 공식 원문과 예선 통과 기사를 한 번에 비교해 여유 있게 고른 뒤, 코드로 중복과 쏠림을 거르고 남긴다
+    pool = official + survivors
+    finals, dropped = [], []
+    if pool:
+        candidates, dup_dropped = dedupe_events(ask_picks(pool, news_target + EXTRA))
+        finals, dropped = limit_final(candidates, news_target, MAX_PER_SOURCE)
+        dropped = dup_dropped + dropped
+
+    log = [f"② 선별   {len(items)} → 뉴스 {len(survivors)}(예선) + {len(official)}(공식) → {len(finals)}건 + 논문 {len(paper_picks)}건"]
+    log += [f"   제외 {d}" for d in dropped]
+    return {"picked": finals + paper_picks, "log": log}
 
 
 # ─────────────────────────────────────────────────────────────
@@ -280,17 +398,29 @@ class Draft(BaseModel):
 
 
 # 누구를 위해 어떤 말투로 쓸지, 무엇을 근거로 쓸지 정한다
-WRITER = ("당신은 국내 개발팀을 위한 AI 뉴스레터 기자입니다.\n"
+WRITER = ("당신은 AI를 실제로 쓰는 사람들을 위한 AI 뉴스레터 기자입니다.\n"
           "아래 기사의 제목과 요약만 읽고 헤드라인, 요약, 왜 중요한지를 쓰세요.\n"
+          "헤드라인은 25자 이내로 짧게 쓰세요.\n"
+          "'왜 중요한지'는 독자의 업무나 쓰는 도구에 어떤 영향이 있는지를 쓰세요. "
+          "요금제, 가격, 구독, 한도는 제목이나 요약에 그 내용이 있을 때만 언급하고, 없으면 말하지 마세요.\n"
+          "'왜 중요한지'에 '효율이 높아진다', '만족도가 높아진다' 같은 막연한 말은 쓰지 마세요. 요약에서 이끌어 낸 구체적인 영향만 쓰세요.\n"
           "요약에 없는 숫자, 이름, 날짜, 사실은 쓰지 마세요.\n"
           "'주목된다', '기대를 모은다' 같은 기자체 표현은 쓰지 마세요.")
 
+# 논문은 어려운 내용을 쉽게 풀어야 하지만, 풀다가 초록에 없는 주장을 만들기 쉬워서 규칙을 따로 둔다
+PAPER_WRITER = ("당신은 AI를 실제로 쓰는 사람들을 위해 논문을 쉽게 풀어 주는 뉴스레터 기자입니다. 독자는 연구 전문가가 아닙니다.\n"
+                "아래 논문의 제목과 초록만 읽고 헤드라인, 요약, 왜 중요한지를 쓰세요.\n"
+                "- 헤드라인은 25자 이내로 쓰세요. 요약은 초록을 옮기지 말고, '무엇을 했고 무엇을 알아냈는지'만 두 문장 이내로 쓰세요.\n"
+                "- 전문 용어는 쉬운 말로 풀어 쓰세요. 용어의 일반적인 뜻을 짧게 덧붙이는 것은 괜찮습니다.\n"
+                "- 초록에 없는 결과, 수치, 성능, 적용 범위는 쓰지 마세요. 비유로도 결과를 부풀리지 마세요.\n"
+                "- '왜 중요한지'는 초록에서 이끌어 낼 수 있는, 독자의 업무나 쓰는 도구에 달라질 점을 쓰세요. 아직 연구 단계라면 그렇다고 밝히세요.")
 
-def draft(title: str, given: str) -> Draft:
-    """기사 제목과 받은 요약을 읽고 세 칸짜리 브리핑을 쓴다."""
+
+def draft(title: str, given: str, kind: str = "news") -> Draft:
+    """기사 제목과 받은 요약을 읽고 세 칸짜리 브리핑을 쓴다. 논문(kind='paper')은 전용 규칙을 쓴다."""
     return llm().chat.completions.parse(
         model=MODEL, temperature=0,
-        messages=[{"role": "system", "content": WRITER},
+        messages=[{"role": "system", "content": PAPER_WRITER if kind == "paper" else WRITER},
                   {"role": "user", "content": f"[제목]\n{title}\n\n[요약]\n{given}"}],
         response_format=Draft).choices[0].message.parsed
 
@@ -314,7 +444,7 @@ def report(s: ReportIn) -> dict:
     given = it["summary"]
     if len(given) < MIN_SUMMARY:
         return {"drafted": [], "log": [f"③ 작성   {it['source']} · 제외 (요약 {len(given)}자)"]}
-    d = draft(it["title"], given)
+    d = draft(it["title"], given, it.get("kind", "news"))
     # summary 칸은 새로 쓴 한국어 요약으로 바뀌므로, 검수에 쓸 받은 요약은 given에 따로 남긴다
     # drafted에는 리듀서가 붙어 있어 여러 report의 결과가 차례로 이어 붙는다
     return {"drafted": [{**it, "given": given, **d.model_dump()}],
@@ -332,18 +462,24 @@ class Verdict(BaseModel):
 
 
 CHECKER = ("뉴스 브리핑이 받은 요약에서 뒷받침되는지 판정하세요.\n"
-           "- 헤드라인과 요약: 받은 요약에 있는 내용만 담아야 합니다.\n"
+           "- 헤드라인과 요약: 기사 제목이나 받은 요약에 있는 내용만 담아야 합니다.\n"
            "- why: 받은 요약에서 이끌어 낸 해석과 권고는 괜찮습니다. "
            "받은 요약에 없는 숫자, 이름, 날짜, 출시 여부 같은 사실을 새로 주장하면 문제입니다.\n"
            "번역이나 단위 환산은 문제가 아닙니다.")
+
+# 논문은 쉽게 풀다가 초록에 없는 결과를 부풀리기 쉬워서 더 엄격하게 본다
+CHECKER_PAPER = (CHECKER + "\n이 글은 논문 소개입니다. 아래도 문제로 보세요.\n"
+                 "- 초록에 없는 결과, 수치, 성능, 적용 범위를 말하거나, 비유로 결과를 부풀린 경우\n"
+                 "- 연구 단계인 내용을 이미 쓸 수 있는 것처럼 쓴 경우\n"
+                 "전문 용어의 일반적인 뜻풀이는 문제가 아닙니다.")
 
 
 def check(d: dict) -> Verdict:
     """브리핑 한 건을 받은 요약과 대조한다. why까지 함께 본다."""
     return llm().chat.completions.parse(
         model=MODEL, temperature=0,
-        messages=[{"role": "system", "content": CHECKER},
-                  {"role": "user", "content": f"[받은 요약]\n{d['given']}\n\n[헤드라인]\n{d['headline']}\n\n"
+        messages=[{"role": "system", "content": CHECKER_PAPER if d.get("kind") == "paper" else CHECKER},
+                  {"role": "user", "content": f"[기사 제목]\n{d['title']}\n\n[받은 요약]\n{d['given']}\n\n[헤드라인]\n{d['headline']}\n\n"
                                               f"[요약]\n{d['summary']}\n\n[why]\n{d['why']}"}],
         response_format=Verdict).choices[0].message.parsed
 
@@ -381,11 +517,14 @@ def build_embeds(day: str, articles: list) -> list:
         return [{"title": f"🗞️ {day}", "description": "오늘은 새 소식이 없습니다."}]
 
     # 첫 장은 머리말이고, 그다음부터 기사 한 건에 카드 한 장이다
-    embeds = [{"title": f"🗞️ {day} · AI 브리핑",
+    # NEWSLETTER_TEST=1이면 머리말에 [테스트]를 붙여, 채널에서 시험 발송과 정식 발송을 구분한다
+    test = " [테스트]" if os.environ.get("NEWSLETTER_TEST") == "1" else ""
+    embeds = [{"title": f"🗞️ {day} · AI 브리핑{test}",
                "description": f"오늘은 {len(articles)}건을 골랐습니다."}]
     for i, a in enumerate(articles, 1):
+        mark = "📄 " if a.get("kind") == "paper" else ""        # 논문 카드는 표시를 붙인다
         embeds.append({
-            "title": f"{i}. {a['headline']}"[:TITLE_MAX],
+            "title": f"{i}. {mark}{a['headline']}"[:TITLE_MAX],
             "description": f"{a['summary']}\n\n💡 **{a['why']}**"[:DESC_MAX],
             "url": a["url"],         # 제목을 누르면 원문으로 간다
             "footer": {"text": f"{a['source']} · {a['when']}"},
@@ -413,7 +552,7 @@ def send(day: str, articles: list, dry_run: bool = True) -> bool:
 def publish(s: Brief) -> dict:
     # 받은 요약(given)처럼 발행에 필요 없는 값은 빼고 넘긴다
     articles = [{"headline": a["headline"], "summary": a["summary"], "why": a["why"],
-                 "url": a["url"], "source": a["source"],
+                 "url": a["url"], "source": a["source"], "kind": a.get("kind", "news"),
                  "when": a["at"].astimezone(KST).strftime("%m-%d %H:%M")}      # 한국 시간으로 바꾼다
                 for a in s["verified"]]
     today = datetime.now(KST).strftime("%Y-%m-%d")
