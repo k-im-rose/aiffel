@@ -1,0 +1,15 @@
+id,question,routes
+m01,환각이 뭐야? 그리고 KeyError도 떴는데 봐줘,CONCEPT|CODE_ERROR
+m02,웹훅 뜻 알려주고 뉴스레터 과제 뭐부터 하는지도 알려줘,CONCEPT|PRACTICE
+m03,임베딩이 뭐야? 청킹은 또 뭐야?,CONCEPT|CONCEPT
+m04,토큰이 뭔지랑 KeyError 해결법 둘 다 알려줘,CONCEPT|CODE_ERROR
+m05,401 에러 나는데 어떡해? 아 그리고 투두앱 과제는 기능 어디까지 넣어,CODE_ERROR|PRACTICE
+m06,과적합 설명해주고 CORS 오류도 고쳐줘 그리고 라우팅 과제 힌트도 줘,CONCEPT|CODE_ERROR|PRACTICE
+m07,푸시가 rejected 됐어. 그리고 오늘 점심 뭐 먹지?,CODE_ERROR|OTHER
+m08,커밋이랑 푸시 차이가 뭐야,CONCEPT
+m09,KeyError 떴어. 이거 왜 이러는 거야?,CODE_ERROR
+m10,챗봇 과제 하고 있어요. 뭐부터 하면 될까요?,PRACTICE
+m11,npm start 하니까 에러 나. EADDRINUSE 3000 이래,CODE_ERROR
+m12,RAG 챗봇 실습 중인데 자료를 못 찾아. 그리고 또 뭐 확인해야 돼?,PRACTICE
+m13,과적합이 뭐야? 그리고 아까 그 에러 또 나,CONCEPT|CODE_ERROR
+m14,푸시가 뭐였지? 그리고 과제는 뭐부터 해,CONCEPT|PRACTICE

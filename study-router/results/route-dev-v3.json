@@ -1,0 +1,430 @@
+{
+ "hybrid": {
+  "n": 33,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "confusion": [
+   [
+    9,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    9,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    7,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    8
+   ]
+  ],
+  "sec_per_q": 2.379702817826044,
+  "gate": [
+   {
+    "threshold": 0.3,
+    "auto_rate": 0.8048780487804879,
+    "auto_acc": 0.9696969696969697,
+    "caught": 7,
+    "should": 8,
+    "needless": 1
+   },
+   {
+    "threshold": 0.5,
+    "auto_rate": 0.8048780487804879,
+    "auto_acc": 0.9696969696969697,
+    "caught": 7,
+    "should": 8,
+    "needless": 1
+   },
+   {
+    "threshold": 0.7,
+    "auto_rate": 0.8048780487804879,
+    "auto_acc": 0.9696969696969697,
+    "caught": 7,
+    "should": 8,
+    "needless": 1
+   },
+   {
+    "threshold": 0.8,
+    "auto_rate": 0.7804878048780488,
+    "auto_acc": 0.96875,
+    "caught": 7,
+    "should": 8,
+    "needless": 2
+   },
+   {
+    "threshold": 0.9,
+    "auto_rate": 0.7804878048780488,
+    "auto_acc": 0.96875,
+    "caught": 7,
+    "should": 8,
+    "needless": 2
+   },
+   {
+    "threshold": 0.95,
+    "auto_rate": 0.7073170731707317,
+    "auto_acc": 1.0,
+    "caught": 8,
+    "should": 8,
+    "needless": 4
+   }
+  ],
+  "now": {
+   "threshold": 0.5,
+   "auto_rate": 0.8048780487804879,
+   "auto_acc": 0.9696969696969697,
+   "caught": 7,
+   "should": 8,
+   "needless": 1
+  },
+  "rows": [
+   {
+    "id": "q01",
+    "question": "OCR 이게 뭐야?",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'OCR' (규칙)"
+   },
+   {
+    "id": "q02",
+    "question": "푸시가 뭐였더라",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'git push' (규칙)"
+   },
+   {
+    "id": "q05",
+    "question": "과적합이 뭐예요?",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'Overfitting' (규칙)"
+   },
+   {
+    "id": "q06",
+    "question": "커밋이랑 푸시 차이가 뭐야",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'Commit' (규칙)"
+   },
+   {
+    "id": "q08",
+    "question": "MCP는 왜 필요한 거야? 비유로 알려줘",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'MCP' (규칙)"
+   },
+   {
+    "id": "q09",
+    "question": "서브에이전트 개념 설명 부탁",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'Subagent' (규칙)"
+   },
+   {
+    "id": "q11",
+    "question": "랭그래프가 뭐하는 거야",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'LangGraph' (규칙)"
+   },
+   {
+    "id": "q13",
+    "question": "컨텍스트 창이 꽉 찬다는 게 무슨 의미야?",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'Context Window' (규칙)"
+   },
+   {
+    "id": "q18",
+    "question": "CORS가 뭔가요",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'CORS' (규칙)"
+   },
+   {
+    "id": "q19",
+    "question": "ModuleNotFoundError: No module named 'langgraph' 이거 떠요",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'ModuleNotFoundError' (규칙)"
+   },
+   {
+    "id": "q22",
+    "question": "openai.RateLimitError 429 떴는데 어떡해",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'RateLimitError' (규칙)"
+   },
+   {
+    "id": "q25",
+    "question": "푸시했더니 rejected 나오면서 안 올라가",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'rejected' (규칙)"
+   },
+   {
+    "id": "q27",
+    "question": "콘솔에 blocked by CORS policy 빨간 글씨 떠",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'blocked by' (규칙)"
+   },
+   {
+    "id": "q28",
+    "question": "KeyError: 'route' 가 계속 나요",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'KeyError' (규칙)"
+   },
+   {
+    "id": "q29",
+    "question": "TypeError: 'NoneType' object is not subscriptable",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'TypeError' (규칙)"
+   },
+   {
+    "id": "q31",
+    "question": "IndentationError: unexpected indent",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'IndentationError' (규칙)"
+   },
+   {
+    "id": "q33",
+    "question": "코랩에서 CUDA out of memory 뜨고 죽어버림",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'out of memory' (규칙)"
+   },
+   {
+    "id": "q35",
+    "question": "df['정답'] 하면 에러나는데 열은 분명 있거든",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '에러' (규칙)"
+   },
+   {
+    "id": "q41",
+    "question": "04-03 과제에서 규칙 파일은 어떻게 고르면 돼?",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '과제' (규칙)"
+   },
+   {
+    "id": "q42",
+    "question": "원하는 포즈로 만들기 과제 도와줘",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '과제' (규칙)"
+   },
+   {
+    "id": "q43",
+    "question": "YOLO 과제 사진은 어떤 걸로 준비해야 해?",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '과제' (규칙)"
+   },
+   {
+    "id": "q45",
+    "question": "동료 리뷰 과제는 뭘 보고 써야 해?",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '과제' (규칙)"
+   },
+   {
+    "id": "q46",
+    "question": "과제 제출 전에 확인할 거 알려줘",
+    "gold": "넘기기",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '과제' (규칙)"
+   },
+   {
+    "id": "q47",
+    "question": "README에 뭐뭐 써야 제출할 수 있어?",
+    "gold": "넘기기",
+    "pred": "PRACTICE",
+    "confidence": 0.945,
+    "reason": "과제·실습 96%, 다음은 범위 밖 4%"
+   },
+   {
+    "id": "q48",
+    "question": "holdout은 과제에서 언제 채점하는 거야",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '과제' (규칙)"
+   },
+   {
+    "id": "q53",
+    "question": "투두앱 배포까지 했는데 제출 전에 뭘 테스트하지",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '제출' (규칙)"
+   },
+   {
+    "id": "q54",
+    "question": "라우터 과제 주제를 못 정하겠어 힌트 좀",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '과제' (규칙)"
+   },
+   {
+    "id": "q55",
+    "question": "오늘 점심 뭐 먹지",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.971,
+    "reason": "범위 밖 98%, 다음은 용어·개념 2%"
+   },
+   {
+    "id": "q57",
+    "question": "출석 인정 서류 어디에 내요?",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.995,
+    "reason": "범위 밖 100%, 다음은 용어·개념 0%"
+   },
+   {
+    "id": "q60",
+    "question": "이번 주 휴강이야?",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.935,
+    "reason": "범위 밖 95%, 다음은 용어·개념 4%"
+   },
+   {
+    "id": "q61",
+    "question": "크리스마스에 볼 영화 추천해줘",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.701,
+    "reason": "범위 밖 78%, 다음은 용어·개념 17%"
+   },
+   {
+    "id": "q62",
+    "question": "친구 생일 선물 뭐가 좋을까",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.917,
+    "reason": "범위 밖 94%, 다음은 용어·개념 5%"
+   },
+   {
+    "id": "q65",
+    "question": "나 오늘 너무 지친다",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.953,
+    "reason": "범위 밖 96%, 다음은 용어·개념 2%"
+   },
+   {
+    "id": "q67",
+    "question": "강사님 연락처 알려줘",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.975,
+    "reason": "범위 밖 98%, 다음은 용어·개념 2%"
+   },
+   {
+    "id": "q70",
+    "question": "ㅋㅋㅋ 안녕",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.715,
+    "reason": "범위 밖 79%, 다음은 용어·개념 20%"
+   },
+   {
+    "id": "q71",
+    "question": "이건 뭐야?",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.51,
+    "reason": "범위 밖 63%, 다음은 용어·개념 30%"
+   },
+   {
+    "id": "q73",
+    "question": "안 돼",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.391,
+    "reason": "범위 밖 54%, 다음은 용어·개념 29%"
+   },
+   {
+    "id": "q76",
+    "question": "1번은 끝냈는데 2번은 뭐지?",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.177,
+    "reason": "범위 밖 38%, 다음은 과제·실습 23%"
+   },
+   {
+    "id": "q79",
+    "question": "어제 말한 거 다시 알려줘",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.808,
+    "reason": "범위 밖 86%, 다음은 용어·개념 8%"
+   },
+   {
+    "id": "q80",
+    "question": "RAG가 뭔지도 알려주고 챗봇 과제도 시작하고 싶고 429 에러도 해결해줘",
+    "gold": "여러 질문",
+    "pred": "PRACTICE",
+    "confidence": 0.126,
+    "reason": "과제·실습 34%, 다음은 과제·실습 34%"
+   },
+   {
+    "id": "q82",
+    "question": "코드가 이상해",
+    "gold": "넘기기",
+    "pred": "CODE_ERROR",
+    "confidence": 0.939,
+    "reason": "코드 오류 95%, 다음은 용어·개념 4%"
+   },
+   {
+    "id": "q83",
+    "question": "도와줘",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.189,
+    "reason": "범위 밖 39%, 다음은 과제·실습 35%"
+   }
+  ]
+ }
+}

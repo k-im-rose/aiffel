@@ -1,0 +1,114 @@
+[
+ {
+  "version": "v1-route",
+  "router": "rule",
+  "accuracy": 0.829,
+  "macro_f1": 0.829,
+  "gate": {
+   "threshold": 0.5,
+   "auto_rate": 0.5952380952380952,
+   "auto_acc": 0.84,
+   "caught": 3,
+   "should": 7,
+   "needless": 14
+  }
+ },
+ {
+  "version": "v1-route",
+  "router": "llm",
+  "accuracy": 0.829,
+  "macro_f1": 0.828,
+  "gate": {
+   "threshold": 0.5,
+   "auto_rate": 0.6428571428571429,
+   "auto_acc": 0.7777777777777778,
+   "caught": 5,
+   "should": 7,
+   "needless": 10
+  }
+ },
+ {
+  "version": "v1-route",
+  "router": "choose",
+  "accuracy": 0.857,
+  "macro_f1": 0.854,
+  "gate": {
+   "threshold": 0.5,
+   "auto_rate": 0.6666666666666666,
+   "auto_acc": 0.8214285714285714,
+   "caught": 4,
+   "should": 7,
+   "needless": 10
+  }
+ },
+ {
+  "version": "v2-guide",
+  "router": "llm",
+  "accuracy": 0.914,
+  "macro_f1": 0.915,
+  "gate": {
+   "threshold": 0.5,
+   "auto_rate": 0.8333333333333334,
+   "auto_acc": 0.7714285714285715,
+   "caught": 1,
+   "should": 7,
+   "needless": 6
+  }
+ },
+ {
+  "version": "v2-guide",
+  "router": "choose",
+  "accuracy": 0.914,
+  "macro_f1": 0.916,
+  "gate": {
+   "threshold": 0.5,
+   "auto_rate": 0.7857142857142857,
+   "auto_acc": 0.8181818181818182,
+   "caught": 3,
+   "should": 7,
+   "needless": 6
+  }
+ },
+ {
+  "version": "v3-hybrid",
+  "router": "choose",
+  "accuracy": 0.886,
+  "macro_f1": 0.889,
+  "gate": {
+   "threshold": 0.5,
+   "auto_rate": 0.6904761904761905,
+   "auto_acc": 0.896551724137931,
+   "caught": 6,
+   "should": 7,
+   "needless": 7
+  }
+ },
+ {
+  "version": "v3-hybrid",
+  "router": "hybrid",
+  "accuracy": 0.971,
+  "macro_f1": 0.971,
+  "gate": {
+   "threshold": 0.5,
+   "auto_rate": 0.7380952380952381,
+   "auto_acc": 0.967741935483871,
+   "caught": 6,
+   "should": 7,
+   "needless": 5
+  }
+ },
+ {
+  "version": "v4-terms",
+  "router": "hybrid",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "gate": {
+   "threshold": 0.5,
+   "auto_rate": 0.8333333333333334,
+   "auto_acc": 0.9714285714285714,
+   "caught": 6,
+   "should": 7,
+   "needless": 1
+  }
+ }
+]

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학습 도우미</title>
+<style>
+:root{--ink:#1C1C1E;--text:#3A3A3C;--sub:#6B6B70;--line:#E6E1D7;--bg:#FBFAF6;--sun:#FFE48A;--sun2:#FFF3C9;--warn:#A33B12;--warnbg:#FDEBE1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+h1{color:var(--ink);font-size:28px;line-height:1.3;margin:0 0 4px}
+.lead{margin:0 0 24px;color:var(--sub)}
+form{display:flex;gap:8px;align-items:flex-end;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 16px}
+form:focus-within{border-color:var(--ink)}
+textarea{flex:1;min-width:0;border:0;outline:0;resize:none;font:inherit;color:var(--ink);background:none;padding:7px 0;height:42px;max-height:160px}
+textarea::placeholder{white-space:nowrap}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.go{background:var(--sun);border-color:var(--sun);color:var(--ink);font-weight:700;padding:8px 18px;white-space:nowrap}
+.go:disabled,.skip:disabled{opacity:.5;cursor:default}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 28px}
+.try button{font-size:14px;padding:5px 12px}
+.try button:hover{background:var(--sun2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.step{margin:0 0 2px;font-size:14px;color:var(--sub)}
+.many{color:var(--ink);font-weight:700;margin:0 0 12px}
+.wait{color:var(--sub);background:none}
+.q{color:var(--ink);font-weight:700;font-size:18px;margin:0 0 12px}
+.path{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:18px;font-size:15px}
+.tag{background:var(--sun2);color:var(--ink);font-weight:700;border-radius:999px;padding:3px 12px}
+.hold .tag.act{background:var(--warnbg);color:var(--warn)}
+.hold{border-color:var(--warn)}
+dl{margin:0}dt{font-weight:700;color:var(--ink);margin-top:14px}dt:first-child{margin-top:0}dd{margin:2px 0 0;white-space:pre-line}
+code{background:var(--sun2);border-radius:6px;padding:1px 6px;font:14px ui-monospace,Menlo,monospace}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--sub)}
+summary{cursor:pointer;color:var(--text)}
+.row{display:grid;grid-template-columns:84px 1fr 44px;gap:10px;align-items:center;margin-top:6px}
+.bar{height:8px;border-radius:9px;background:#F1EDE3;overflow:hidden}.bar i{display:block;height:100%;background:#EDB51C}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.why{margin:10px 0 0}
+.reply{flex-wrap:wrap;margin-top:16px;border-radius:14px;padding:8px}
+.reply input{flex:1 1 200px;min-width:0;border:0;outline:0;font:inherit;color:var(--ink);background:none;padding:7px 8px}
+.reply .skip{padding:8px 16px}
+#later h2{font-size:17px;color:var(--ink);margin:32px 0 8px}
+#later li{margin:4px 0}
+.err{color:var(--warn)}
+</style>
+</head>
+<body>
+<main>
+  <h1>무엇이 막혔나요?</h1>
+  <p class="lead">용어, 코드 오류, 과제 질문을 나눠서 알맞은 자료로 답해요.</p>
+  <form id="f">
+    <textarea id="q" rows="1" maxlength="500" aria-label="질문" placeholder="예: 임베딩이 뭐야?"></textarea>
+    <button class="go" id="go">물어보기</button>
+  </form>
+  <div class="try" id="try" aria-label="예시 질문"></div>
+  <div id="out" aria-live="polite"></div>
+  <section id="later" hidden><h2>나중에 확인할 질문</h2><ul id="list"></ul></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), KO={CONCEPT:'용어·개념',CODE_ERROR:'코드 오류',PRACTICE:'과제·실습',OTHER:'범위 밖'};
+const ACT={HANDLE:'바로 답했어요',OUT_OF_SCOPE:'답하는 범위가 아니에요',ESCALATE:'되물을게요',NEED_INFO:'되물을게요'};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const rich=(node,text)=>{text.split(/(`[^`]+`)/).forEach(p=>node.append(/^`[^`]+`$/.test(p)?el('code','',p.slice(1,-1)):p));return node};
+['커밋이랑 푸시 차이가 뭐야','git push 했더니 rejected 떠','RAG 챗봇 과제 뭐부터 해?','오늘 점심 뭐 먹지','이건 뭐야?','커밋이 뭐야? 그리고 푸시 rejected 나온 것도 봐줘'].forEach(t=>{const b=el('button','',t);b.type='button';b.onclick=()=>{$('q').value=t;send()};$('try').append(b)});
+function card(q,s,no,total){
+  const hold=['ESCALATE','NEED_INFO'].includes(s.action), c=el('article','card'+(hold?' hold':''));
+  if(total>1)c.append(el('p','step',total+'개 중 '+no+'번째'));
+  c.append(el('p','q',q));
+  const p=el('div','path');p.append(el('span','tag',(hold?'추정: ':'')+s.route_ko),el('span','','확신도 '+Math.round(s.confidence*100)+'%'),el('span','tag act',ACT[s.action]));c.append(p);
+  const dl=el('dl');for(const [k,v] of Object.entries(s.result)){dl.append(el('dt','',k),rich(el('dd'),v))}c.append(dl);
+  const d=el('details');d.append(el('summary','','왜 이렇게 답했나요?'));
+  d.append(el('p','why','분류: '+s.reason),el('p','why','처리: '+s.action_reason+' (넘기는 기준 '+Math.round(s.threshold*100)+'%)'));
+  if(s.probs)for(const [k,v] of Object.entries(s.probs)){const r=el('div','row'),b=el('div','bar'),i=el('i');i.style.width=v*100+'%';b.append(i);r.append(el('span','',KO[k]),b,el('span','num',Math.round(v*100)+'%'));d.append(r)}
+  d.append(el('p','why','근거: '+(s.refs.map(r=>r.title+' — '+r.from).join(' / ')||'쓰지 않음')));
+  if(s.checked)d.append(el('p','why','검증: '+s.checked));
+  if(hold){
+    const f=el('form','reply'),t=el('input'),b=el('button','go','이어서 물어보기'),later=el('button','skip','나중에 볼래요');
+    t.maxLength=500;t.setAttribute('aria-label','되물은 말에 답하기');t.placeholder='여기에 답을 적어 주세요';later.type='button';
+    f.append(t,b,later);
+    f.onsubmit=async e=>{e.preventDefault();const a=t.value.trim();if(!a||$('go').disabled)return;busy(true);await fill(c,q+' '+a,no,total);busy(false)};
+    later.onclick=()=>{$('later').hidden=false;$('list').prepend(el('li','',q+' — '+s.action_reason));c.remove()};
+    c.append(f)
+  }
+  c.append(d);return c;
+}
+const busy=on=>{$('go').disabled=on;$('go').textContent=on?'찾는 중':'물어보기';document.querySelectorAll('.reply button').forEach(b=>b.disabled=on)};
+async function api(path,question){
+  let r;try{r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})})}
+  catch{throw Error('서버에 연결하지 못했어요. python app.py가 켜져 있는지 확인해 주세요.')}
+  const s=await r.json();if(!r.ok)throw Error(typeof s.detail==='string'?s.detail:'질문을 다시 확인해 주세요.');return s;
+}
+async function fill(slot,q,no,total){  // 자리 하나를 답으로 바꾼다. 실패하면 그 자리에 이유를 적는다
+  try{slot.replaceWith(card(q,await api('/api/ask',q),no,total))}
+  catch(e){slot.replaceWith(el('p','card err',e.message))}
+}
+async function send(){
+  const q=$('q').value.trim();if(!q||$('go').disabled)return;
+  busy(true);
+  try{
+    const {parts}=await api('/api/split',q),n=parts.length;
+    const slots=parts.map((p,i)=>{const c=el('article','card wait');if(n>1)c.append(el('p','step',n+'개 중 '+(i+1)+'번째'));c.append(el('p','q',p),el('p','',i?'앞 질문에 답한 뒤 이어서 답할게요.':'답을 찾고 있어요.'));return c});
+    $('out').replaceChildren(...(n>1?[el('p','many','질문이 '+n+'개 있어서 하나씩 순서대로 답할게요.')]:[]),...slots);
+    for(let i=0;i<n;i++)await fill(slots[i],parts[i],i+1,n);
+    $('q').value='';size();
+  }catch(e){$('out').replaceChildren(el('p','card err',e.message))}
+  busy(false);
+}
+const size=()=>{const t=$('q');t.style.height='42px';t.style.height=t.scrollHeight+'px'};
+$('q').oninput=size;$('f').onsubmit=e=>{e.preventDefault();send()};
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
+const first=new URLSearchParams(location.search).get('q');if(first){$('q').value=first;send()}  // 화면 캡처용: /?q=질문
+</script>
+</body>
+</html>

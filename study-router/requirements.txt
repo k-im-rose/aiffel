@@ -1,0 +1,6 @@
+langgraph
+httpx
+pydantic
+scikit-learn
+fastapi
+uvicorn

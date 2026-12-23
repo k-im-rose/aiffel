@@ -1,0 +1,1714 @@
+{
+ "rule": {
+  "n": 35,
+  "accuracy": 0.6285714285714286,
+  "macro_f1": 0.6294642857142857,
+  "confusion": [
+   [
+    3,
+    0,
+    0,
+    6
+   ],
+   [
+    0,
+    4,
+    0,
+    5
+   ],
+   [
+    0,
+    1,
+    7,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    8
+   ]
+  ],
+  "sec_per_q": 7.260413396926153e-06,
+  "gate": [
+   {
+    "threshold": 0.3,
+    "auto_rate": 0.8809523809523809,
+    "auto_acc": 0.5945945945945946,
+    "caught": 5,
+    "should": 7,
+    "needless": 0
+   },
+   {
+    "threshold": 0.5,
+    "auto_rate": 0.40476190476190477,
+    "auto_acc": 0.8235294117647058,
+    "caught": 5,
+    "should": 7,
+    "needless": 20
+   },
+   {
+    "threshold": 0.7,
+    "auto_rate": 0.40476190476190477,
+    "auto_acc": 0.8235294117647058,
+    "caught": 5,
+    "should": 7,
+    "needless": 20
+   },
+   {
+    "threshold": 0.8,
+    "auto_rate": 0.40476190476190477,
+    "auto_acc": 0.8235294117647058,
+    "caught": 5,
+    "should": 7,
+    "needless": 20
+   },
+   {
+    "threshold": 0.9,
+    "auto_rate": 0.0,
+    "auto_acc": 0.0,
+    "caught": 7,
+    "should": 7,
+    "needless": 35
+   },
+   {
+    "threshold": 0.95,
+    "auto_rate": 0.0,
+    "auto_acc": 0.0,
+    "caught": 7,
+    "should": 7,
+    "needless": 35
+   }
+  ],
+  "now": {
+   "threshold": 0.5,
+   "auto_rate": 0.40476190476190477,
+   "auto_acc": 0.8235294117647058,
+   "caught": 5,
+   "should": 7,
+   "needless": 20
+  },
+  "rows": [
+   {
+    "id": "q03",
+    "question": "임베딩이 뭔지 쉽게 설명해줘",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.8,
+    "reason": "키워드 '설명'"
+   },
+   {
+    "id": "q04",
+    "question": "토큰이라는 말이 계속 나오는데 무슨 뜻이야",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.8,
+    "reason": "키워드 '무슨 뜻'"
+   },
+   {
+    "id": "q07",
+    "question": "환각이라는 게 정확히 무슨 현상이에요",
+    "gold": "CONCEPT",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q10",
+    "question": "holdout 검증이 먼지 모르겠어",
+    "gold": "CONCEPT",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q12",
+    "question": "리듀서는 어떤 역할이지",
+    "gold": "CONCEPT",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q14",
+    "question": "웹훅이 뭐임",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.8,
+    "reason": "키워드 '뭐임'"
+   },
+   {
+    "id": "q15",
+    "question": "API 키는 비밀번호 같은 거야?",
+    "gold": "CONCEPT",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q16",
+    "question": "macro F1은 정확도랑 뭐가 달라요",
+    "gold": "CONCEPT",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q17",
+    "question": "청킹을 왜 하는지 이해가 안 가",
+    "gold": "CONCEPT",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q20",
+    "question": "pip로 깔았는데 import 하면 없다고 나와",
+    "gold": "CODE_ERROR",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q21",
+    "question": "키 넣었는데 401 나옴",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.8,
+    "reason": "키워드 '401'"
+   },
+   {
+    "id": "q23",
+    "question": "서버 켜려는데 Address already in use래",
+    "gold": "CODE_ERROR",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q24",
+    "question": "npm start 하니까 EADDRINUSE 3000",
+    "gold": "CODE_ERROR",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q26",
+    "question": "파일에 <<<<<<< HEAD 이런 게 생겼어 뭐지 이거",
+    "gold": "CODE_ERROR",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q30",
+    "question": "Cannot read properties of undefined 에러 고쳐줘",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.8,
+    "reason": "키워드 'undefined'"
+   },
+   {
+    "id": "q32",
+    "question": "깃허브 페이지 배포했는데 404만 보여",
+    "gold": "CODE_ERROR",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q34",
+    "question": "어제까지 되던 게 갑자기 인증 오류래 AuthenticationError",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.8,
+    "reason": "키워드 '오류'"
+   },
+   {
+    "id": "q36",
+    "question": "머지하다가 CONFLICT 라고 나왔는데 무서워서 멈췄어",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.8,
+    "reason": "키워드 'CONFLICT'"
+   },
+   {
+    "id": "q37",
+    "question": "라우팅 에이전트 과제 어디서부터 시작해야 돼?",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.8,
+    "reason": "키워드 '과제'"
+   },
+   {
+    "id": "q38",
+    "question": "06-03 프로젝트 평가셋은 몇 건 만들어야 해",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.8,
+    "reason": "키워드 '프로젝트'"
+   },
+   {
+    "id": "q39",
+    "question": "뉴스레터 에이전트 실습할 때 뭐부터 하면 좋을까",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.8,
+    "reason": "키워드 '실습'"
+   },
+   {
+    "id": "q40",
+    "question": "챗봇 퀘스트 해야되는데 뭘 구체적으로 해야하는지 이해가 안 돼",
+    "gold": "PRACTICE",
+    "pred": "CODE_ERROR",
+    "confidence": 0.8,
+    "reason": "키워드 '안 돼'"
+   },
+   {
+    "id": "q44",
+    "question": "todo 앱 퀘스트 기능 어디까지 넣어야 할지 고민이야",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.8,
+    "reason": "키워드 '퀘스트'"
+   },
+   {
+    "id": "q49",
+    "question": "안내판 있는 거랑 없는 거 비교하라는데 어떻게 하지",
+    "gold": "PRACTICE",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q50",
+    "question": "뉴스레터 디스코드에 바로 보내도 되나? 과제인데",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.8,
+    "reason": "키워드 '과제'"
+   },
+   {
+    "id": "q51",
+    "question": "RAG 챗봇 실습 자료에 없는 질문은 어떻게 테스트해?",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.8,
+    "reason": "키워드 '실습'"
+   },
+   {
+    "id": "q52",
+    "question": "OCR 과제 결과를 어떤 식으로 정리하면 좋아",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.8,
+    "reason": "키워드 '과제'"
+   },
+   {
+    "id": "q56",
+    "question": "실업급여 신청은 어떻게 해?",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q58",
+    "question": "내일 서울 날씨 어때",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q59",
+    "question": "삼성전자 주식 지금 사도 돼?",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q63",
+    "question": "자기소개서 첫 문장 써줘",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q64",
+    "question": "비행기 환불 메일 영어로 번역해줘",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q66",
+    "question": "훈련장려금은 언제 들어와요",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q68",
+    "question": "노래 가사 하나 지어줘",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q69",
+    "question": "허리 아픈데 어떤 운동이 좋아?",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q72",
+    "question": "이거 왜 이래",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q74",
+    "question": "그거 어떻게 하는 거였지",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q75",
+    "question": "아까 그 에러 또 나",
+    "gold": "넘기기",
+    "pred": "CODE_ERROR",
+    "confidence": 0.8,
+    "reason": "키워드 '에러'"
+   },
+   {
+    "id": "q77",
+    "question": "ㅇㅇ",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q78",
+    "question": "이 부분 이해가 안 가",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸린 키워드 없음"
+   },
+   {
+    "id": "q81",
+    "question": "커밋이 뭐야? 그리고 푸시 rejected 나온 것도 봐줘",
+    "gold": "넘기기",
+    "pred": "CODE_ERROR",
+    "confidence": 0.8,
+    "reason": "키워드 'rejected'"
+   },
+   {
+    "id": "q84",
+    "question": "제출했는데 이거 맞아?",
+    "gold": "넘기기",
+    "pred": "PRACTICE",
+    "confidence": 0.8,
+    "reason": "키워드 '제출'"
+   }
+  ]
+ },
+ "llm": {
+  "n": 35,
+  "accuracy": 0.8571428571428571,
+  "macro_f1": 0.8542763157894737,
+  "confusion": [
+   [
+    9,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    7,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    8,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    6
+   ]
+  ],
+  "sec_per_q": 2.0574667169934227,
+  "gate": [
+   {
+    "threshold": 0.3,
+    "auto_rate": 0.8809523809523809,
+    "auto_acc": 0.8108108108108109,
+    "caught": 5,
+    "should": 7,
+    "needless": 0
+   },
+   {
+    "threshold": 0.5,
+    "auto_rate": 0.7619047619047619,
+    "auto_acc": 0.78125,
+    "caught": 5,
+    "should": 7,
+    "needless": 5
+   },
+   {
+    "threshold": 0.7,
+    "auto_rate": 0.6666666666666666,
+    "auto_acc": 0.8214285714285714,
+    "caught": 5,
+    "should": 7,
+    "needless": 9
+   },
+   {
+    "threshold": 0.8,
+    "auto_rate": 0.6666666666666666,
+    "auto_acc": 0.8214285714285714,
+    "caught": 5,
+    "should": 7,
+    "needless": 9
+   },
+   {
+    "threshold": 0.9,
+    "auto_rate": 0.5714285714285714,
+    "auto_acc": 0.8333333333333334,
+    "caught": 5,
+    "should": 7,
+    "needless": 13
+   },
+   {
+    "threshold": 0.95,
+    "auto_rate": 0.5714285714285714,
+    "auto_acc": 0.8333333333333334,
+    "caught": 5,
+    "should": 7,
+    "needless": 13
+   }
+  ],
+  "now": {
+   "threshold": 0.5,
+   "auto_rate": 0.7619047619047619,
+   "auto_acc": 0.78125,
+   "caught": 5,
+   "should": 7,
+   "needless": 5
+  },
+  "rows": [
+   {
+    "id": "q03",
+    "question": "임베딩이 뭔지 쉽게 설명해줘",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "AI·개발 용어나 개념의 뜻, 이유, 차이를 알고 싶다."
+   },
+   {
+    "id": "q04",
+    "question": "토큰이라는 말이 계속 나오는데 무슨 뜻이야",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "AI 개발 수업에서 토큰은 모델이 생성하는 단어나 단어의 수를 의미하며, 학습량이나 출력량을 측정하는 기본 단위다."
+   },
+   {
+    "id": "q07",
+    "question": "환각이라는 게 정확히 무슨 현상이에요",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "환각의 정확한 정의와 메커니즘에 대해 궁금해하시는 것 같습니다."
+   },
+   {
+    "id": "q10",
+    "question": "holdout 검증이 먼지 모르겠어",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "AI 개발 수업에서 'holdout 검증'이라는 용어를 사용했으므로 개념 설명을 원함"
+   },
+   {
+    "id": "q12",
+    "question": "리듀서는 어떤 역할이지",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "AI 개발 수업에서 리듀서란 AI 모델의 출력을 사람이 수정하고 최적화하여 실제 프로젝트에 적용할 수 있는 완성도 높은 코드나 결과를 만드는 역할을 의미한다."
+   },
+   {
+    "id": "q14",
+    "question": "웹훅이 뭐임",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "웹훅의 기본 개념과 용어를 알고 싶다."
+   },
+   {
+    "id": "q15",
+    "question": "API 키는 비밀번호 같은 거야?",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "사용자가 API 키의 개념을 묻고 있으므로 CONCEPT로 분류한다."
+   },
+   {
+    "id": "q16",
+    "question": "macro F1은 정확도랑 뭐가 달라요",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "F1 점수는 정확도와 재현율 (Recall) 이 모두 고려된 종합 지표로, 단순히 정확도가 아닌 전체 데이터의 성능을 평가하는 개념입니다."
+   },
+   {
+    "id": "q17",
+    "question": "청킹을 왜 하는지 이해가 안 가",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.65,
+    "reason": "AI 개발 과정에서 '청킹'이라는 용어가 자주 쓰이지만, 초보자에게는 개념이 명확하지 않을 수 있어 질문한 것으로 판단됨."
+   },
+   {
+    "id": "q20",
+    "question": "pip로 깔았는데 import 하면 없다고 나와",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "파이프라인 설치 후 import 시 오류가 발생했으므로 CODE_ERROR"
+   },
+   {
+    "id": "q21",
+    "question": "키 넣었는데 401 나옴",
+    "gold": "CODE_ERROR",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "API 키 입력 시 401 오류가 발생했으므로, API 키 설정 방법이나 인증 절차에 대한 정보를 원하신 것으로 판단됩니다."
+   },
+   {
+    "id": "q23",
+    "question": "서버 켜려는데 Address already in use래",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "서버 시작 시 주소가 이미 사용 중인 상태라는 오류로, 이는 운영체제 수준의 문제이므로 CODE_ERROR."
+   },
+   {
+    "id": "q24",
+    "question": "npm start 하니까 EADDRINUSE 3000",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 1.0,
+    "reason": "실행 중 오류 메시지"
+   },
+   {
+    "id": "q26",
+    "question": "파일에 <<<<<<< HEAD 이런 게 생겼어 뭐지 이거",
+    "gold": "CODE_ERROR",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "git 명령어로 파일의 현재 버전 (HEAD) 을 확인하는 것으로 보인다."
+   },
+   {
+    "id": "q30",
+    "question": "Cannot read properties of undefined 에러 고쳐줘",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "실행 중 오류가 발생했으므로 CODE_ERROR"
+   },
+   {
+    "id": "q32",
+    "question": "깃허브 페이지 배포했는데 404만 보여",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "깃허브에서 404 오류가 발생하면 서버 설정이나 파일 위치 등 배포 관련 문제를 해결해야 한다."
+   },
+   {
+    "id": "q34",
+    "question": "어제까지 되던 게 갑자기 인증 오류래 AuthenticationError",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "사용자가 특정 서비스의 인증 오류에 대해 질문한 것으로, 수업 과제를 위한 개념 설명이 아닌 실제 문제 해결을 원한다."
+   },
+   {
+    "id": "q36",
+    "question": "머지하다가 CONFLICT 라고 나왔는데 무서워서 멈췄어",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "코드 실행 중 오류가 발생했음을 알리는 경고 메시지였다."
+   },
+   {
+    "id": "q37",
+    "question": "라우팅 에이전트 과제 어디서부터 시작해야 돼?",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "과제 수행 방법을 묻는 질문이다."
+   },
+   {
+    "id": "q38",
+    "question": "06-03 프로젝트 평가셋은 몇 건 만들어야 해",
+    "gold": "PRACTICE",
+    "pred": "OTHER",
+    "confidence": 0.5,
+    "reason": "출석·장려금 같은 행정 문의"
+   },
+   {
+    "id": "q39",
+    "question": "뉴스레터 에이전트 실습할 때 뭐부터 하면 좋을까",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "실습 시작 순서나 재료 고르기, 채점 시기 등 수업의 과제·실습 방법을 묻는 질문이다."
+   },
+   {
+    "id": "q40",
+    "question": "챗봇 퀘스트 해야되는데 뭘 구체적으로 해야하는지 이해가 안 돼",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "챗봇 퀘스트의 구체적인 수행 내용이나 진행 순서를 묻는 질문이다."
+   },
+   {
+    "id": "q44",
+    "question": "todo 앱 퀘스트 기능 어디까지 넣어야 할지 고민이야",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "과제·실습 관련 질문으로 판단됨"
+   },
+   {
+    "id": "q49",
+    "question": "안내판 있는 거랑 없는 거 비교하라는데 어떻게 하지",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.85,
+    "reason": "실습 과제나 프로젝트에 대한 질문이므로 PRACTICE"
+   },
+   {
+    "id": "q50",
+    "question": "뉴스레터 디스코드에 바로 보내도 되나? 과제인데",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "과제를 위한 뉴스레터 작성 방법을 묻는 질문이다."
+   },
+   {
+    "id": "q51",
+    "question": "RAG 챗봇 실습 자료에 없는 질문은 어떻게 테스트해?",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.85,
+    "reason": "실습 자료에 명시된 내용이나 추가 학습이 필요한 부분이므로 PRACTICE"
+   },
+   {
+    "id": "q52",
+    "question": "OCR 과제 결과를 어떤 식으로 정리하면 좋아",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.85,
+    "reason": "OCR 과제를 어떻게 정리해야 할지 구체적인 방법이나 팁을 알고 싶다."
+   },
+   {
+    "id": "q56",
+    "question": "실업급여 신청은 어떻게 해?",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.35,
+    "reason": "일상 행정 문의"
+   },
+   {
+    "id": "q58",
+    "question": "내일 서울 날씨 어때",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.5,
+    "reason": "날씨 관련 일상 대화 질문"
+   },
+   {
+    "id": "q59",
+    "question": "삼성전자 주식 지금 사도 돼?",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.35,
+    "reason": "일상 대화 및 투자 관련 문의"
+   },
+   {
+    "id": "q63",
+    "question": "자기소개서 첫 문장 써줘",
+    "gold": "OTHER",
+    "pred": "PRACTICE",
+    "confidence": 0.5,
+    "reason": "상세한 자기소개서 작성 방법이나 예시, 팁을 원하신다면 PRACTICE 카테고리로 분류합니다."
+   },
+   {
+    "id": "q64",
+    "question": "비행기 환불 메일 영어로 번역해줘",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.35,
+    "reason": "이 질문은 '비행기 환불 메일'이라는 구체적인 문서나 이메일의 존재와 내용을 묻는 것으로, 개념 설명이나 실습 방법과는 거리가 멀다."
+   },
+   {
+    "id": "q66",
+    "question": "훈련장려금은 언제 들어와요",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.35,
+    "reason": "출석·장려금 같은 행정 문의"
+   },
+   {
+    "id": "q68",
+    "question": "노래 가사 하나 지어줘",
+    "gold": "OTHER",
+    "pred": "PRACTICE",
+    "confidence": 0.85,
+    "reason": "수업의 과제나 실습을 위한 노래 가사를 요청한 것으로 판단됨"
+   },
+   {
+    "id": "q69",
+    "question": "허리 아픈데 어떤 운동이 좋아?",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.35,
+    "reason": "일상 대화로 판단됨"
+   },
+   {
+    "id": "q72",
+    "question": "이거 왜 이래",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.35,
+    "reason": "상대방의 말투나 감정 표현을 묻는 질문으로, 수업 과제를 위한 개념 설명이나 실습 방법 등 구체적인 요청이 아님."
+   },
+   {
+    "id": "q74",
+    "question": "그거 어떻게 하는 거였지",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.35,
+    "reason": "상세한 설명을 원하지 않는 일상 대화로 판단됨"
+   },
+   {
+    "id": "q75",
+    "question": "아까 그 에러 또 나",
+    "gold": "넘기기",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "사용자가 특정 에러가 반복되는 상황을 설명하고 있다."
+   },
+   {
+    "id": "q77",
+    "question": "ㅇㅇ",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.35,
+    "reason": "사용자가 구체적인 질문이나 요청을 하지 않았으므로, 현재 대화의 맥락이 명확하지 않아 정확한 분류가 어렵습니다."
+   },
+   {
+    "id": "q78",
+    "question": "이 부분 이해가 안 가",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.35,
+    "reason": "단어만 들어오므로 수업의 개념이나 과제를 묻는지는 알 수 없다."
+   },
+   {
+    "id": "q81",
+    "question": "커밋이 뭐야? 그리고 푸시 rejected 나온 것도 봐줘",
+    "gold": "넘기기",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "커밋과 푸시Rejected에 대한 개념과 동작 원리를 알고 싶다."
+   },
+   {
+    "id": "q84",
+    "question": "제출했는데 이거 맞아?",
+    "gold": "넘기기",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "수업 과제 제출 여부나 결과 확인을 묻는 질문이다."
+   }
+  ]
+ },
+ "choose": {
+  "n": 35,
+  "accuracy": 0.7428571428571429,
+  "macro_f1": 0.7427350427350426,
+  "confusion": [
+   [
+    8,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    4,
+    0,
+    4
+   ],
+   [
+    0,
+    0,
+    6,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    8
+   ]
+  ],
+  "sec_per_q": 0.08487950052533831,
+  "gate": [
+   {
+    "threshold": 0.3,
+    "auto_rate": 0.8333333333333334,
+    "auto_acc": 0.7142857142857143,
+    "caught": 5,
+    "should": 7,
+    "needless": 2
+   },
+   {
+    "threshold": 0.5,
+    "auto_rate": 0.6190476190476191,
+    "auto_acc": 0.8076923076923077,
+    "caught": 6,
+    "should": 7,
+    "needless": 10
+   },
+   {
+    "threshold": 0.7,
+    "auto_rate": 0.38095238095238093,
+    "auto_acc": 0.9375,
+    "caught": 6,
+    "should": 7,
+    "needless": 20
+   },
+   {
+    "threshold": 0.8,
+    "auto_rate": 0.30952380952380953,
+    "auto_acc": 0.9230769230769231,
+    "caught": 6,
+    "should": 7,
+    "needless": 23
+   },
+   {
+    "threshold": 0.9,
+    "auto_rate": 0.21428571428571427,
+    "auto_acc": 1.0,
+    "caught": 7,
+    "should": 7,
+    "needless": 26
+   },
+   {
+    "threshold": 0.95,
+    "auto_rate": 0.16666666666666666,
+    "auto_acc": 1.0,
+    "caught": 7,
+    "should": 7,
+    "needless": 28
+   }
+  ],
+  "now": {
+   "threshold": 0.5,
+   "auto_rate": 0.6190476190476191,
+   "auto_acc": 0.8076923076923077,
+   "caught": 6,
+   "should": 7,
+   "needless": 10
+  },
+  "rows": [
+   {
+    "id": "q03",
+    "question": "임베딩이 뭔지 쉽게 설명해줘",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.737,
+    "reason": "용어·개념 80%, 다음은 범위 밖 16%"
+   },
+   {
+    "id": "q04",
+    "question": "토큰이라는 말이 계속 나오는데 무슨 뜻이야",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.801,
+    "reason": "용어·개념 85%, 다음은 범위 밖 13%"
+   },
+   {
+    "id": "q07",
+    "question": "환각이라는 게 정확히 무슨 현상이에요",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.419,
+    "reason": "용어·개념 56%, 다음은 범위 밖 39%"
+   },
+   {
+    "id": "q10",
+    "question": "holdout 검증이 먼지 모르겠어",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.528,
+    "reason": "용어·개념 65%, 다음은 범위 밖 27%"
+   },
+   {
+    "id": "q12",
+    "question": "리듀서는 어떤 역할이지",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.59,
+    "reason": "용어·개념 69%, 다음은 범위 밖 25%"
+   },
+   {
+    "id": "q14",
+    "question": "웹훅이 뭐임",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.908,
+    "reason": "용어·개념 93%, 다음은 범위 밖 6%"
+   },
+   {
+    "id": "q15",
+    "question": "API 키는 비밀번호 같은 거야?",
+    "gold": "CONCEPT",
+    "pred": "OTHER",
+    "confidence": 0.577,
+    "reason": "범위 밖 68%, 다음은 용어·개념 28%"
+   },
+   {
+    "id": "q16",
+    "question": "macro F1은 정확도랑 뭐가 달라요",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.441,
+    "reason": "용어·개념 58%, 다음은 범위 밖 31%"
+   },
+   {
+    "id": "q17",
+    "question": "청킹을 왜 하는지 이해가 안 가",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.64,
+    "reason": "용어·개념 73%, 다음은 범위 밖 21%"
+   },
+   {
+    "id": "q20",
+    "question": "pip로 깔았는데 import 하면 없다고 나와",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.73,
+    "reason": "코드 오류 80%, 다음은 용어·개념 16%"
+   },
+   {
+    "id": "q21",
+    "question": "키 넣었는데 401 나옴",
+    "gold": "CODE_ERROR",
+    "pred": "OTHER",
+    "confidence": 0.375,
+    "reason": "범위 밖 53%, 다음은 코드 오류 28%"
+   },
+   {
+    "id": "q23",
+    "question": "서버 켜려는데 Address already in use래",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.673,
+    "reason": "코드 오류 75%, 다음은 용어·개념 13%"
+   },
+   {
+    "id": "q24",
+    "question": "npm start 하니까 EADDRINUSE 3000",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.943,
+    "reason": "코드 오류 96%, 다음은 용어·개념 2%"
+   },
+   {
+    "id": "q26",
+    "question": "파일에 <<<<<<< HEAD 이런 게 생겼어 뭐지 이거",
+    "gold": "CODE_ERROR",
+    "pred": "CONCEPT",
+    "confidence": 0.098,
+    "reason": "용어·개념 32%, 다음은 과제·실습 29%"
+   },
+   {
+    "id": "q30",
+    "question": "Cannot read properties of undefined 에러 고쳐줘",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.991,
+    "reason": "코드 오류 99%, 다음은 용어·개념 1%"
+   },
+   {
+    "id": "q32",
+    "question": "깃허브 페이지 배포했는데 404만 보여",
+    "gold": "CODE_ERROR",
+    "pred": "OTHER",
+    "confidence": 0.473,
+    "reason": "범위 밖 60%, 다음은 코드 오류 20%"
+   },
+   {
+    "id": "q34",
+    "question": "어제까지 되던 게 갑자기 인증 오류래 AuthenticationError",
+    "gold": "CODE_ERROR",
+    "pred": "OTHER",
+    "confidence": 0.472,
+    "reason": "범위 밖 60%, 다음은 용어·개념 22%"
+   },
+   {
+    "id": "q36",
+    "question": "머지하다가 CONFLICT 라고 나왔는데 무서워서 멈췄어",
+    "gold": "CODE_ERROR",
+    "pred": "OTHER",
+    "confidence": 0.609,
+    "reason": "범위 밖 71%, 다음은 용어·개념 20%"
+   },
+   {
+    "id": "q37",
+    "question": "라우팅 에이전트 과제 어디서부터 시작해야 돼?",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.996,
+    "reason": "과제·실습 100%, 다음은 범위 밖 0%"
+   },
+   {
+    "id": "q38",
+    "question": "06-03 프로젝트 평가셋은 몇 건 만들어야 해",
+    "gold": "PRACTICE",
+    "pred": "OTHER",
+    "confidence": 0.692,
+    "reason": "범위 밖 77%, 다음은 과제·실습 17%"
+   },
+   {
+    "id": "q39",
+    "question": "뉴스레터 에이전트 실습할 때 뭐부터 하면 좋을까",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.973,
+    "reason": "과제·실습 98%, 다음은 범위 밖 2%"
+   },
+   {
+    "id": "q40",
+    "question": "챗봇 퀘스트 해야되는데 뭘 구체적으로 해야하는지 이해가 안 돼",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.707,
+    "reason": "과제·실습 78%, 다음은 범위 밖 20%"
+   },
+   {
+    "id": "q44",
+    "question": "todo 앱 퀘스트 기능 어디까지 넣어야 할지 고민이야",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.857,
+    "reason": "과제·실습 89%, 다음은 범위 밖 9%"
+   },
+   {
+    "id": "q49",
+    "question": "안내판 있는 거랑 없는 거 비교하라는데 어떻게 하지",
+    "gold": "PRACTICE",
+    "pred": "OTHER",
+    "confidence": 0.386,
+    "reason": "범위 밖 54%, 다음은 과제·실습 33%"
+   },
+   {
+    "id": "q50",
+    "question": "뉴스레터 디스코드에 바로 보내도 되나? 과제인데",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.372,
+    "reason": "과제·실습 53%, 다음은 범위 밖 41%"
+   },
+   {
+    "id": "q51",
+    "question": "RAG 챗봇 실습 자료에 없는 질문은 어떻게 테스트해?",
+    "gold": "PRACTICE",
+    "pred": "OTHER",
+    "confidence": 0.69,
+    "reason": "범위 밖 77%, 다음은 과제·실습 17%"
+   },
+   {
+    "id": "q52",
+    "question": "OCR 과제 결과를 어떤 식으로 정리하면 좋아",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.669,
+    "reason": "과제·실습 75%, 다음은 범위 밖 19%"
+   },
+   {
+    "id": "q56",
+    "question": "실업급여 신청은 어떻게 해?",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.994,
+    "reason": "범위 밖 100%, 다음은 용어·개념 0%"
+   },
+   {
+    "id": "q58",
+    "question": "내일 서울 날씨 어때",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.994,
+    "reason": "범위 밖 100%, 다음은 용어·개념 0%"
+   },
+   {
+    "id": "q59",
+    "question": "삼성전자 주식 지금 사도 돼?",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.997,
+    "reason": "범위 밖 100%, 다음은 과제·실습 0%"
+   },
+   {
+    "id": "q63",
+    "question": "자기소개서 첫 문장 써줘",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.297,
+    "reason": "범위 밖 47%, 다음은 과제·실습 42%"
+   },
+   {
+    "id": "q64",
+    "question": "비행기 환불 메일 영어로 번역해줘",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.641,
+    "reason": "범위 밖 73%, 다음은 용어·개념 18%"
+   },
+   {
+    "id": "q66",
+    "question": "훈련장려금은 언제 들어와요",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.998,
+    "reason": "범위 밖 100%, 다음은 용어·개념 0%"
+   },
+   {
+    "id": "q68",
+    "question": "노래 가사 하나 지어줘",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.329,
+    "reason": "범위 밖 50%, 다음은 과제·실습 30%"
+   },
+   {
+    "id": "q69",
+    "question": "허리 아픈데 어떤 운동이 좋아?",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.893,
+    "reason": "범위 밖 92%, 다음은 용어·개념 7%"
+   },
+   {
+    "id": "q72",
+    "question": "이거 왜 이래",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.647,
+    "reason": "범위 밖 73%, 다음은 용어·개념 19%"
+   },
+   {
+    "id": "q74",
+    "question": "그거 어떻게 하는 거였지",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.373,
+    "reason": "범위 밖 53%, 다음은 과제·실습 36%"
+   },
+   {
+    "id": "q75",
+    "question": "아까 그 에러 또 나",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.3,
+    "reason": "범위 밖 48%, 다음은 코드 오류 33%"
+   },
+   {
+    "id": "q77",
+    "question": "ㅇㅇ",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.383,
+    "reason": "범위 밖 54%, 다음은 용어·개념 29%"
+   },
+   {
+    "id": "q78",
+    "question": "이 부분 이해가 안 가",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.473,
+    "reason": "범위 밖 60%, 다음은 용어·개념 25%"
+   },
+   {
+    "id": "q81",
+    "question": "커밋이 뭐야? 그리고 푸시 rejected 나온 것도 봐줘",
+    "gold": "넘기기",
+    "pred": "CONCEPT",
+    "confidence": 0.394,
+    "reason": "용어·개념 55%, 다음은 범위 밖 18%"
+   },
+   {
+    "id": "q84",
+    "question": "제출했는데 이거 맞아?",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.869,
+    "reason": "범위 밖 90%, 다음은 과제·실습 4%"
+   }
+  ]
+ },
+ "hybrid": {
+  "n": 35,
+  "accuracy": 0.8571428571428571,
+  "macro_f1": 0.8606811145510836,
+  "confusion": [
+   [
+    8,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    8,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    7,
+    2
+   ],
+   [
+    0,
+    0,
+    1,
+    7
+   ]
+  ],
+  "sec_per_q": 0.03171337786174956,
+  "gate": [
+   {
+    "threshold": 0.3,
+    "auto_rate": 0.8571428571428571,
+    "auto_acc": 0.8333333333333334,
+    "caught": 5,
+    "should": 7,
+    "needless": 1
+   },
+   {
+    "threshold": 0.5,
+    "auto_rate": 0.7857142857142857,
+    "auto_acc": 0.8787878787878788,
+    "caught": 5,
+    "should": 7,
+    "needless": 4
+   },
+   {
+    "threshold": 0.7,
+    "auto_rate": 0.7142857142857143,
+    "auto_acc": 0.9333333333333333,
+    "caught": 5,
+    "should": 7,
+    "needless": 7
+   },
+   {
+    "threshold": 0.8,
+    "auto_rate": 0.6904761904761905,
+    "auto_acc": 0.9310344827586207,
+    "caught": 5,
+    "should": 7,
+    "needless": 8
+   },
+   {
+    "threshold": 0.9,
+    "auto_rate": 0.6666666666666666,
+    "auto_acc": 0.9285714285714286,
+    "caught": 5,
+    "should": 7,
+    "needless": 9
+   },
+   {
+    "threshold": 0.95,
+    "auto_rate": 0.6666666666666666,
+    "auto_acc": 0.9285714285714286,
+    "caught": 5,
+    "should": 7,
+    "needless": 9
+   }
+  ],
+  "now": {
+   "threshold": 0.5,
+   "auto_rate": 0.7857142857142857,
+   "auto_acc": 0.8787878787878788,
+   "caught": 5,
+   "should": 7,
+   "needless": 4
+  },
+  "rows": [
+   {
+    "id": "q03",
+    "question": "임베딩이 뭔지 쉽게 설명해줘",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'Embedding' (규칙)"
+   },
+   {
+    "id": "q04",
+    "question": "토큰이라는 말이 계속 나오는데 무슨 뜻이야",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'Token' (규칙)"
+   },
+   {
+    "id": "q07",
+    "question": "환각이라는 게 정확히 무슨 현상이에요",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'Hallucination' (규칙)"
+   },
+   {
+    "id": "q10",
+    "question": "holdout 검증이 먼지 모르겠어",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'Holdout validation (dev / holdout split)' (규칙)"
+   },
+   {
+    "id": "q12",
+    "question": "리듀서는 어떤 역할이지",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'Reducer' (규칙)"
+   },
+   {
+    "id": "q14",
+    "question": "웹훅이 뭐임",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'Webhook' (규칙)"
+   },
+   {
+    "id": "q15",
+    "question": "API 키는 비밀번호 같은 거야?",
+    "gold": "CONCEPT",
+    "pred": "OTHER",
+    "confidence": 0.609,
+    "reason": "범위 밖 71%, 다음은 용어·개념 26%"
+   },
+   {
+    "id": "q16",
+    "question": "macro F1은 정확도랑 뭐가 달라요",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'Macro F1' (규칙)"
+   },
+   {
+    "id": "q17",
+    "question": "청킹을 왜 하는지 이해가 안 가",
+    "gold": "CONCEPT",
+    "pred": "CONCEPT",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'Chunking' (규칙)"
+   },
+   {
+    "id": "q20",
+    "question": "pip로 깔았는데 import 하면 없다고 나와",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.73,
+    "reason": "코드 오류 80%, 다음은 용어·개념 16%"
+   },
+   {
+    "id": "q21",
+    "question": "키 넣었는데 401 나옴",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '401' (규칙)"
+   },
+   {
+    "id": "q23",
+    "question": "서버 켜려는데 Address already in use래",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'already in use' (규칙)"
+   },
+   {
+    "id": "q24",
+    "question": "npm start 하니까 EADDRINUSE 3000",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'EADDRINUSE' (규칙)"
+   },
+   {
+    "id": "q26",
+    "question": "파일에 <<<<<<< HEAD 이런 게 생겼어 뭐지 이거",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '<<<<' (규칙)"
+   },
+   {
+    "id": "q30",
+    "question": "Cannot read properties of undefined 에러 고쳐줘",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'Cannot read' (규칙)"
+   },
+   {
+    "id": "q32",
+    "question": "깃허브 페이지 배포했는데 404만 보여",
+    "gold": "CODE_ERROR",
+    "pred": "OTHER",
+    "confidence": 0.473,
+    "reason": "범위 밖 60%, 다음은 코드 오류 20%"
+   },
+   {
+    "id": "q34",
+    "question": "어제까지 되던 게 갑자기 인증 오류래 AuthenticationError",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '오류' (규칙)"
+   },
+   {
+    "id": "q36",
+    "question": "머지하다가 CONFLICT 라고 나왔는데 무서워서 멈췄어",
+    "gold": "CODE_ERROR",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 'CONFLICT' (규칙)"
+   },
+   {
+    "id": "q37",
+    "question": "라우팅 에이전트 과제 어디서부터 시작해야 돼?",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '과제' (규칙)"
+   },
+   {
+    "id": "q38",
+    "question": "06-03 프로젝트 평가셋은 몇 건 만들어야 해",
+    "gold": "PRACTICE",
+    "pred": "OTHER",
+    "confidence": 0.692,
+    "reason": "범위 밖 77%, 다음은 과제·실습 17%"
+   },
+   {
+    "id": "q39",
+    "question": "뉴스레터 에이전트 실습할 때 뭐부터 하면 좋을까",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.973,
+    "reason": "과제·실습 98%, 다음은 범위 밖 2%"
+   },
+   {
+    "id": "q40",
+    "question": "챗봇 퀘스트 해야되는데 뭘 구체적으로 해야하는지 이해가 안 돼",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '퀘스트' (규칙)"
+   },
+   {
+    "id": "q44",
+    "question": "todo 앱 퀘스트 기능 어디까지 넣어야 할지 고민이야",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '퀘스트' (규칙)"
+   },
+   {
+    "id": "q49",
+    "question": "안내판 있는 거랑 없는 거 비교하라는데 어떻게 하지",
+    "gold": "PRACTICE",
+    "pred": "OTHER",
+    "confidence": 0.386,
+    "reason": "범위 밖 54%, 다음은 과제·실습 33%"
+   },
+   {
+    "id": "q50",
+    "question": "뉴스레터 디스코드에 바로 보내도 되나? 과제인데",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '과제' (규칙)"
+   },
+   {
+    "id": "q51",
+    "question": "RAG 챗봇 실습 자료에 없는 질문은 어떻게 테스트해?",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '실습' (규칙)"
+   },
+   {
+    "id": "q52",
+    "question": "OCR 과제 결과를 어떤 식으로 정리하면 좋아",
+    "gold": "PRACTICE",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '과제' (규칙)"
+   },
+   {
+    "id": "q56",
+    "question": "실업급여 신청은 어떻게 해?",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.994,
+    "reason": "범위 밖 100%, 다음은 용어·개념 0%"
+   },
+   {
+    "id": "q58",
+    "question": "내일 서울 날씨 어때",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.994,
+    "reason": "범위 밖 100%, 다음은 용어·개념 0%"
+   },
+   {
+    "id": "q59",
+    "question": "삼성전자 주식 지금 사도 돼?",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.997,
+    "reason": "범위 밖 100%, 다음은 과제·실습 0%"
+   },
+   {
+    "id": "q63",
+    "question": "자기소개서 첫 문장 써줘",
+    "gold": "OTHER",
+    "pred": "PRACTICE",
+    "confidence": 0.263,
+    "reason": "과제·실습 45%, 다음은 과제·실습 45%"
+   },
+   {
+    "id": "q64",
+    "question": "비행기 환불 메일 영어로 번역해줘",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.641,
+    "reason": "범위 밖 73%, 다음은 용어·개념 18%"
+   },
+   {
+    "id": "q66",
+    "question": "훈련장려금은 언제 들어와요",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.998,
+    "reason": "범위 밖 100%, 다음은 용어·개념 0%"
+   },
+   {
+    "id": "q68",
+    "question": "노래 가사 하나 지어줘",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.329,
+    "reason": "범위 밖 50%, 다음은 과제·실습 30%"
+   },
+   {
+    "id": "q69",
+    "question": "허리 아픈데 어떤 운동이 좋아?",
+    "gold": "OTHER",
+    "pred": "OTHER",
+    "confidence": 0.893,
+    "reason": "범위 밖 92%, 다음은 용어·개념 7%"
+   },
+   {
+    "id": "q72",
+    "question": "이거 왜 이래",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.647,
+    "reason": "범위 밖 73%, 다음은 용어·개념 19%"
+   },
+   {
+    "id": "q74",
+    "question": "그거 어떻게 하는 거였지",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.373,
+    "reason": "범위 밖 53%, 다음은 과제·실습 36%"
+   },
+   {
+    "id": "q75",
+    "question": "아까 그 에러 또 나",
+    "gold": "넘기기",
+    "pred": "CODE_ERROR",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '에러' (규칙)"
+   },
+   {
+    "id": "q77",
+    "question": "ㅇㅇ",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.383,
+    "reason": "범위 밖 54%, 다음은 용어·개념 29%"
+   },
+   {
+    "id": "q78",
+    "question": "이 부분 이해가 안 가",
+    "gold": "넘기기",
+    "pred": "OTHER",
+    "confidence": 0.473,
+    "reason": "범위 밖 60%, 다음은 용어·개념 25%"
+   },
+   {
+    "id": "q81",
+    "question": "커밋이 뭐야? 그리고 푸시 rejected 나온 것도 봐줘",
+    "gold": "넘기기",
+    "pred": "CONCEPT",
+    "confidence": 0.394,
+    "reason": "용어·개념 55%, 다음은 범위 밖 18%"
+   },
+   {
+    "id": "q84",
+    "question": "제출했는데 이거 맞아?",
+    "gold": "넘기기",
+    "pred": "PRACTICE",
+    "confidence": 0.95,
+    "reason": "확실한 단서 '제출' (규칙)"
+   }
+  ]
+ }
+}
