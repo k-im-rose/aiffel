@@ -250,6 +250,7 @@ addSection('04-05', "RAG 챗봇 만들기·배포·평가", [
   },
   {
     "id": "grounded-answer",
+    "src": "04-05 · 06-03",
     "term": "Grounded Answer",
     "ko": "근거 기반 답변",
     "full": "",
@@ -265,6 +266,7 @@ addSection('04-05', "RAG 챗봇 만들기·배포·평가", [
   },
   {
     "id": "refusal-answer",
+    "src": "04-05 · 06-03",
     "term": "Refusal (Out-of-scope Answer)",
     "ko": "거부 답변 (자료에 없다고 답하기)",
     "full": "",
