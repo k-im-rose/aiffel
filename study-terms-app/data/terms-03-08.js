@@ -95,7 +95,7 @@ addSection('03-08', "표 예측과 과학·로봇 AI", [
   },
   {
     "id": "baseline",
-    "src": "03-08 · 03-09 · 04-05 · 05-03 · 05-06",
+    "src": "03-08 · 03-09 · 04-05 · 05-03 · 05-06 · 06-03",
     "term": "Baseline",
     "ko": "기준선",
     "full": "",
@@ -111,6 +111,7 @@ addSection('03-08', "표 예측과 과학·로봇 AI", [
   },
   {
     "id": "train-test-split",
+    "src": "03-08 · 06-03",
     "term": "Train / Test Split",
     "ko": "훈련 자료·시험 자료 나누기",
     "full": "",
@@ -127,7 +128,7 @@ addSection('03-08', "표 예측과 과학·로봇 AI", [
   },
   {
     "id": "accuracy",
-    "src": "03-08 · 03-09 · 04-02 · 06-01",
+    "src": "03-08 · 03-09 · 04-02 · 06-01 · 06-03",
     "term": "Accuracy",
     "ko": "정확도",
     "full": "",
@@ -190,6 +191,7 @@ addSection('03-08', "표 예측과 과학·로봇 AI", [
   },
   {
     "id": "data-leakage",
+    "src": "03-08 · 06-03",
     "term": "Data Leakage",
     "ko": "데이터 누수",
     "full": "",
@@ -205,6 +207,7 @@ addSection('03-08', "표 예측과 과학·로봇 AI", [
   },
   {
     "id": "scikit-learn",
+    "src": "03-08 · 06-03",
     "term": "scikit-learn",
     "ko": "사이킷런",
     "full": "",

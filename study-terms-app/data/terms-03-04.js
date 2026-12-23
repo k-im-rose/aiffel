@@ -218,7 +218,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "confidence-score",
-    "src": "03-04 · 03-09",
+    "src": "03-04 · 03-09 · 06-03",
     "term": "Confidence Score",
     "ko": "확신도 점수 (confidence)",
     "full": "",
@@ -234,7 +234,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "confidence-threshold",
-    "src": "03-04 · 03-08 · 03-09 · 04-05",
+    "src": "03-04 · 03-08 · 03-09 · 04-05 · 06-03",
     "term": "Confidence Threshold",
     "ko": "신뢰도 임계값",
     "full": "",
@@ -250,6 +250,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "calibration",
+    "src": "03-04 · 06-03",
     "term": "Calibration",
     "ko": "보정 (확률 보정)",
     "full": "",
@@ -400,7 +401,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "ground-truth",
-    "src": "03-04 · 03-09",
+    "src": "03-04 · 03-09 · 06-03",
     "term": "Ground Truth",
     "ko": "정답 자료",
     "full": "",
@@ -432,6 +433,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "confusion-matrix",
+    "src": "03-04 · 06-03",
     "term": "Confusion Matrix",
     "ko": "혼동행렬 (TP·FP·FN·TN)",
     "full": "",
@@ -447,7 +449,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "precision-recall",
-    "src": "03-04 · 04-02",
+    "src": "03-04 · 04-02 · 06-03",
     "term": "Precision / Recall",
     "ko": "정밀도 / 재현율",
     "full": "",
@@ -539,7 +541,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "csv",
-    "src": "03-04 · 03-05 · 03-08 · 05-06",
+    "src": "03-04 · 03-05 · 03-08 · 05-06 · 06-03",
     "term": "CSV",
     "ko": "쉼표로 구분한 표 파일",
     "full": "Comma-Separated Values",

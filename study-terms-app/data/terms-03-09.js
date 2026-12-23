@@ -61,7 +61,7 @@ addSection('03-09', "AI 적용 지점과 PoC", [
   },
   {
     "id": "ticket-routing",
-    "src": "03-09 · 04-02",
+    "src": "03-09 · 04-02 · 06-03",
     "term": "Ticket Routing",
     "ko": "문의 분류 (티켓 라우팅)",
     "full": "",
@@ -284,7 +284,7 @@ addSection('03-09', "AI 적용 지점과 PoC", [
   },
   {
     "id": "structured-output",
-    "src": "03-09 · 04-03 · 05-03 · 06-01 · 06-02",
+    "src": "03-09 · 04-03 · 05-03 · 06-01 · 06-02 · 06-03",
     "term": "Structured Output",
     "ko": "구조화 출력",
     "full": "",
