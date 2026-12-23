@@ -1,0 +1,24 @@
+id,question,action,ask_has
+c01,이 에러 왜 나는 거야,ESCALATE,에러|오류
+c02,방금 그 오류 또 떴어,ESCALATE,에러|오류
+c03,과제 이렇게 하면 돼?,ESCALATE,과제
+c04,이거 제출해도 될까,ESCALATE,이거|과제
+c05,그건 무슨 뜻이야,ESCALATE,그거
+c06,저번에 하던 실습 이어서 해줘,ESCALATE,실습|과제
+c07,실행이 안 돼요,ESCALATE,오류|에러
+c08,에러 났어,ESCALATE,에러|오류
+c10,왜 이러지,ESCALATE,
+c11,이 KeyError 왜 나는 거야,HANDLE,
+c12,아까 CORS 에러 또 떴어,HANDLE,
+c13,04-05 과제 이렇게 시작하면 돼? 챗봇 만드는 거,HANDLE,
+c14,과적합 이거 무슨 뜻이야,HANDLE,
+c15,제출 전에 README 이거 꼭 써야 해?,ESCALATE,과제
+c16,방금 git push 했는데 rejected 떴어,HANDLE,
+c17,뉴스레터 실습 이거 뭐부터 해,HANDLE,
+c18,이 IndentationError 어떻게 고쳐,HANDLE,
+c19,과제 뭐부터 해야 돼?,ESCALATE,어떤 과제
+c20,보고서에는 뭘 써야 제출돼?,ESCALATE,어떤 과제
+c21,실습 하나도 모르겠어,ESCALATE,어떤 과제
+c22,README가 뭐야?,HANDLE,
+c23,뉴스레터 과제 README에 뭐 써?,HANDLE,
+c24,YOLO 실습 제출 전에 확인할 거 있어?,HANDLE,

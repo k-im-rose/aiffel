@@ -1,0 +1,758 @@
+[
+ {
+  "id": "q03",
+  "question": "임베딩이 뭔지 쉽게 설명해줘",
+  "gold": "CONCEPT",
+  "route": "CONCEPT",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "embedding"
+  ],
+  "result": {
+   "사전 뜻": "Embedding: 토큰을 뜻이 담긴 벡터로 바꾼 것. 비슷한 맥락에서 쓰이는 단어일수록 비슷한 벡터가 되게 맞춘다.",
+   "쉬운 설명": "단어나 토큰(AI가 글을 자르는 작은 단위)을 그 뜻이 담긴 숫자 묶음(벡터)으로 바꾼 것이에요. 비슷한 상황에서 쓰이는 단어일수록 숫자 묶음도 서로 가까워지도록 만들어져요. 그래서 '강아지'와 '개'는 가깝고 '강아지'와 '냉장고'는 멀리 놓여요. 이걸 이용하면 글자가 달라도 뜻이 비슷한 문서를 찾는 검색을 만들 수 있어요.\n비유하면: 단어마다 '뜻 지도' 위의 주소를 붙여서, 뜻이 비슷한 단어끼리 이웃에 살게 하는 것과 같아요.",
+   "예시": "문서 검색에서 '휴가'를 찾으면 벡터가 가까운 '연차' 문서도 함께 찾아 줘요.",
+   "함께 볼 용어": "Vector, Token, LLM"
+  },
+  "checked": "말투나 형식이 맞지 않는 문장이 있어 모델 문장을 빼고 자료 원문만 보여 줌",
+  "sec": 6.55,
+  "problems": []
+ },
+ {
+  "id": "q04",
+  "question": "토큰이라는 말이 계속 나오는데 무슨 뜻이야",
+  "gold": "CONCEPT",
+  "route": "CONCEPT",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "token"
+  ],
+  "result": {
+   "사전 뜻": "Token: AI가 글을 읽고 쓰는 단위이자 요금을 계산하는 단위.",
+   "쉬운 설명": "AI 가 글을 읽거나 쓸 때 쓰는 작은 글자 조각 단위예요. 단어 하나를 토큰으로 보면, 한 단어가 여러 토큰으로 쪼개질 수도 있고, 길이가 달라서 글자 수와 딱 맞지 않아요. AI 서비스 요금은 이 토큰 수로 계산하고, 한 번에 다룰 수 있는 양도 토큰 수로 정해져요. 그래서 긴 파일을 통째로 붙여 넣을수록 토큰이 많고 비용도 더 들어요.",
+   "예시": "AI 에는 채팅보다 토큰을 훨씬 많이 써서 요금이 크게 나올 수 있어요.",
+   "함께 볼 용어": "Context Window, Agent loop, Agent"
+  },
+  "checked": "근거 대조 통과",
+  "sec": 6.18,
+  "problems": []
+ },
+ {
+  "id": "q07",
+  "question": "환각이라는 게 정확히 무슨 현상이에요",
+  "gold": "CONCEPT",
+  "route": "CONCEPT",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "hallucination"
+  ],
+  "result": {
+   "사전 뜻": "Hallucination: AI가 없는 사실이나 파일명을 사실처럼 지어내는 현상. 그럴듯함과 정확함은 다르다.",
+   "쉬운 설명": "AI가 사실이 아닌 내용을 진짜인 것처럼 자신 있게 말하는 현상이에요. AI는 그럴듯한 다음 말을 이어 붙이는 방식으로 답을 만들기 때문에, 모르는 것도 그럴듯하게 지어낼 수 있어요. 사람이 없는 것을 보는 환각처럼 없는 것을 있다고 말해서 이렇게 불러요. 예를 들어 존재하지 않는 논문 제목이나 웹사이트 주소를 알려 주기도 해요. 그래서 AI의 답은 직접 확인하는 습관이 필요해요.",
+   "예시": "없는 함수 — AI가 존재하지 않는 함수를 알려 줘서 실행하면 오류가 납니다. 그래서 결과는 직접 확인해야 합니다.",
+   "함께 볼 용어": "GenAI, Vibe coding"
+  },
+  "checked": "말투나 형식이 맞지 않는 문장이 있어 모델 문장을 빼고 자료 원문만 보여 줌",
+  "sec": 5.05,
+  "problems": []
+ },
+ {
+  "id": "q10",
+  "question": "holdout 검증이 먼지 모르겠어",
+  "gold": "CONCEPT",
+  "route": "CONCEPT",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "holdout-validation"
+  ],
+  "result": {
+   "사전 뜻": "Holdout validation (dev / holdout split): 정답이 있는 문의를 조정용(dev)과 holdout 두 묶음으로 나누고, 조정용으로만 고치다가 모두 마친 뒤 holdout을 한 번 채점해 처음 보는 문의에서의 실력을 짐작하는 방법.",
+   "쉬운 설명": "같은 평가셋으로 틀린 문의를 보고 고치고 다시 채점하기를 반복하면 점수는 오르지만, 새 문의를 잘 맞히게 된 건지 그 평가셋에만 맞춰진 건지 알 수 없어요. 그래서 문의를 둘로 나눠요. 조정용은 몇 번이든 보고 고치고, holdout('따로 떼어 둔 묶음')은 고치는 일을 모두 마친 뒤 한 번만 채점해요. holdout을 본 뒤 또 고쳤다면 그 묶음은 더는 처음 보는 문의가 아니라서 새 문의를 모아야 해요.",
+   "예시": "문의 193건을 조정용 96건과 holdout 97건으로 나누고, 규칙·LLM·Decisions API 세 라우터를 조정용으로 고친 뒤 holdout으로 마지막에 한 번 비교해요(06-03).",
+   "함께 볼 용어": "Data Leakage, Development evaluation set, Train / Test Split, stratify (train_test_split)"
+  },
+  "checked": "읽을 수 없는 형식이 있어 모델 문장을 빼고 자료 원문만 보여 줌",
+  "sec": 14.65,
+  "problems": []
+ },
+ {
+  "id": "q12",
+  "question": "리듀서는 어떤 역할이지",
+  "gold": "CONCEPT",
+  "route": "CONCEPT",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "reducer"
+  ],
+  "result": {
+   "사전 뜻": "Reducer: State의 한 칸에 여러 값이 들어올 때 어떻게 합칠지 정한 규칙 함수. 리듀서가 없으면 기본 병합이 덮어쓰기라서, 같은 스텝에 같은 칸에 두 값이 오면 에러가 난다.",
+   "쉬운 설명": "다중 값이 한 칸에 들어오면 어떻게 합쳐지는지 규칙을 정의하는 역할을 해요. 이 규칙이 없으면 같은 칸에 두 개가 오면 에러가 나니까요.",
+   "예시": "교안을 세 점검 결과가 모두 남았다고 보여 주고, messages 칸에도 리듀서가 있어 메시지가 쌓인다고 해요",
+   "함께 볼 용어": "InvalidUpdateError, Annotated[list, operator.add], Parallelization pattern, Partial update"
+  },
+  "checked": "근거 대조 통과",
+  "sec": 5.36,
+  "problems": [
+   "빠짐 합치"
+  ]
+ },
+ {
+  "id": "q14",
+  "question": "웹훅이 뭐임",
+  "gold": "CONCEPT",
+  "route": "CONCEPT",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "webhook"
+  ],
+  "result": {
+   "사전 뜻": "Webhook: 어떤 일이 일어났을 때 미리 정해 둔 주소로 프로그램이 자동으로 HTTP 요청을 보내 알려 주는 방식.",
+   "쉬운 설명": "일이 생기면 미리 정한 주소로 자동으로 알려주는 자동 알림 방식이에요. 결과가 궁금할 때마다 물어보러 가지 않아도, 일이 생기면 상대가 먼저 알려 줘요.",
+   "예시": "예약 작업의 실행 결과를 채팅 채널, 웹훅 또는 기록으로 보낼 수 있어요.",
+   "함께 볼 용어": "API, openclaw automations (cron), n8n"
+  },
+  "checked": "근거 대조 통과",
+  "sec": 8.03,
+  "problems": []
+ },
+ {
+  "id": "q15",
+  "question": "API 키는 비밀번호 같은 거야?",
+  "gold": "CONCEPT",
+  "route": "OTHER",
+  "confidence": 0.609,
+  "action": "OUT_OF_SCOPE",
+  "refs": [],
+  "result": {
+   "안내": "AI 수업의 용어, 코드 오류, 과제 질문만 도와드려요. 출석이나 행정 문의는 과정 운영 담당자에게 해 주세요."
+  },
+  "checked": "",
+  "sec": 3.48,
+  "problems": [
+   "처리 OUT_OF_SCOPE (정답 HANDLE)"
+  ]
+ },
+ {
+  "id": "q16",
+  "question": "macro F1은 정확도랑 뭐가 달라요",
+  "gold": "CONCEPT",
+  "route": "CONCEPT",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "macro-f1",
+   "accuracy"
+  ],
+  "result": {
+   "사전 뜻": "Macro F1: 유형마다 정밀도와 재현율을 합친 F1을 구한 뒤, 문의 수와 상관없이 같은 비중으로 평균 낸 점수.\nAccuracy: 전체 시험 행 가운데 정답을 맞힌 비율. 이해하기 쉽지만, 찾으려는 사례가 드문 표에서는 그 사례를 하나도 찾지 못한 모델도 높은 값을 얻을 수 있다. 그래서 점수 순서를 보는 AUC와 함께 본다.",
+   "쉬운 설명": "정확도는 전체에서 맞힌 비율이라 문의가 많은 유형이 점수를 좌우해요. 문의가 적은 유형을 많이 틀려도 눈에 띄지 않죠. 유형별 F1(정밀도와 재현율 중 하나만 낮아도 같이 낮아지는 점수)을 같은 비중으로 평균 내면 적은 유형의 실수도 그대로 점수에 반영돼요. 이 실습은 macro F1으로 세 라우터를 비교해요.\n시험 문제 중 몇 개를 맞혔는지 비율로 나타낸 점수예요. 100개 중 90개를 맞히면 0.9예요. 다만 불량이 10개뿐인 표에서 전부 '정상'이라고만 답해도 0.9가 나와요. 그래서 이 숫자 하나만 보고 좋은 모델이라고 판단하면 안 돼요.",
+   "예시": "규칙 라우터, LLM 라우터, Decisions API 라우터를 조정용 96건으로 채점해 macro F1을 나란히 비교해요(06-03).",
+   "함께 볼 용어": "F1 Score, Precision / Recall, Confusion Matrix, ROC AUC, Class Imbalance, Train / Test Split"
+  },
+  "checked": "말투나 형식이 맞지 않는 문장이 있어 모델 문장을 빼고 자료 원문만 보여 줌",
+  "sec": 7.56,
+  "problems": []
+ },
+ {
+  "id": "q17",
+  "question": "청킹을 왜 하는지 이해가 안 가",
+  "gold": "CONCEPT",
+  "route": "CONCEPT",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "chunking"
+  ],
+  "result": {
+   "사전 뜻": "Chunking: 긴 문서를 모델이 다룰 수 있게 짧은 조각으로 나누는 것. 컨텍스트 한계를 피할 수 있지만, 조각 사이의 문맥이 끊길 수 있다.",
+   "쉬운 설명": "AI 는 한 번에 읽을 수 있는 글의 길이가 제한이니까, 너무 긴 문서를 작은 조각으로 나누어 처리해야 해요. 이렇게 하면 AI 가 한 번에 다 읽을 수 있는 범위 안에서 정보를 잘 이해할 수 있게 되죠.",
+   "예시": "100 페이지짜리 장문을 10 페이지씩 나누어 AI 가 한 번에 읽을 수 있도록 자른 거예요.",
+   "함께 볼 용어": "Context Window, Lost in the Middle, Embedding"
+  },
+  "checked": "근거 대조 통과",
+  "sec": 4.93,
+  "problems": []
+ },
+ {
+  "id": "q20",
+  "question": "pip로 깔았는데 import 하면 없다고 나와",
+  "gold": "CODE_ERROR",
+  "route": "CODE_ERROR",
+  "confidence": 0.73,
+  "action": "HANDLE",
+  "refs": [
+   "모듈을 찾을 수 없음"
+  ],
+  "result": {
+   "원인": "라이브러리가 설치되지 않았거나, 설치한 파이썬과 실행하는 파이썬이 서로 달라요.",
+   "확인할 것": "터미널에서 `python -m pip show 라이브러리이름`을 실행해 지금 쓰는 파이썬에 설치돼 있는지 보세요.",
+   "고치는 법": "가상환경을 켠 뒤 `python -m pip install 라이브러리이름`으로 설치하세요. 코랩이라면 설치 셀을 실행하고 세션을 다시 시작하세요.",
+   "알아 둘 용어": "파이썬 가상환경: 설치한 패키지를 한 폴더 안에서만 쓰도록 따로 담아 두는 공간. macOS에서는 파이썬을 설치한 방식에 따라 가상환경 밖의 설치가 거부되기도 하므로 운영체제와 관계없이 가상환경을 쓴다. 스크립트를 실행할 때는 가상환경 안의 파이썬을 쓴다."
+  },
+  "checked": "모델을 쓰지 않고 카드 원문만 보여 줌",
+  "sec": 1.14,
+  "problems": []
+ },
+ {
+  "id": "q21",
+  "question": "키 넣었는데 401 나옴",
+  "gold": "CODE_ERROR",
+  "route": "CODE_ERROR",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "인증 실패"
+  ],
+  "result": {
+   "원인": "API 키가 비어 있거나 잘못됐거나, 환경 변수로 전달되지 않았어요.",
+   "확인할 것": "키 값 자체는 화면에 출력하지 말고, 환경 변수가 비어 있지 않은지만 확인하세요.",
+   "고치는 법": "`.env`나 환경 변수에 키를 다시 넣고 프로그램을 다시 시작하세요. 키가 공개된 적이 있으면 폐기하고 새로 발급받으세요.",
+   "알아 둘 용어": "API 키: API를 호출하는 앱이나 프로젝트를 식별하고 접근을 제어하는 문자열이에요. 서버 전용 비밀 키와 공개 가능한 키를 구분해야 해요."
+  },
+  "checked": "모델을 쓰지 않고 카드 원문만 보여 줌",
+  "sec": 0.0,
+  "problems": []
+ },
+ {
+  "id": "q23",
+  "question": "서버 켜려는데 Address already in use래",
+  "gold": "CODE_ERROR",
+  "route": "CODE_ERROR",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "포트가 이미 사용 중"
+  ],
+  "result": {
+   "원인": "전에 켜 둔 서버가 같은 포트를 아직 쓰고 있어요.",
+   "확인할 것": "`lsof -i :포트번호`로 그 포트를 쓰는 프로그램을 보세요.",
+   "고치는 법": "먼저 켠 서버를 Ctrl+C로 끄거나, 새 서버를 다른 포트로 실행하세요.",
+   "알아 둘 용어": "로컬호스트: 내 컴퓨터에서 돌아가는 앱을 브라우저로 여는 주소."
+  },
+  "checked": "모델을 쓰지 않고 카드 원문만 보여 줌",
+  "sec": 0.0,
+  "problems": []
+ },
+ {
+  "id": "q24",
+  "question": "npm start 하니까 EADDRINUSE 3000",
+  "gold": "CODE_ERROR",
+  "route": "CODE_ERROR",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "포트가 이미 사용 중"
+  ],
+  "result": {
+   "원인": "전에 켜 둔 서버가 같은 포트를 아직 쓰고 있어요.",
+   "확인할 것": "`lsof -i :포트번호`로 그 포트를 쓰는 프로그램을 보세요.",
+   "고치는 법": "먼저 켠 서버를 Ctrl+C로 끄거나, 새 서버를 다른 포트로 실행하세요.",
+   "알아 둘 용어": "로컬호스트: 내 컴퓨터에서 돌아가는 앱을 브라우저로 여는 주소."
+  },
+  "checked": "모델을 쓰지 않고 카드 원문만 보여 줌",
+  "sec": 0.0,
+  "problems": []
+ },
+ {
+  "id": "q26",
+  "question": "파일에 <<<<<<< HEAD 이런 게 생겼어 뭐지 이거",
+  "gold": "CODE_ERROR",
+  "route": "CODE_ERROR",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "병합 충돌"
+  ],
+  "result": {
+   "원인": "같은 파일의 같은 줄을 서로 다르게 고쳤어요.",
+   "확인할 것": "`git status`에서 충돌한 파일을 찾고, 파일 안의 `<<<<<<<`와 `>>>>>>>` 사이를 읽으세요.",
+   "고치는 법": "남길 내용을 골라 표시 줄을 지우고 저장한 뒤 `git add`와 `git commit`을 하세요.",
+   "알아 둘 용어": "병합과 충돌: 병합은 다른 브랜치의 변경을 합치는 것, 충돌은 같은 곳을 서로 다르게 고쳐 Git이 자동으로 합치지 못하는 상태."
+  },
+  "checked": "모델을 쓰지 않고 카드 원문만 보여 줌",
+  "sec": 0.0,
+  "problems": []
+ },
+ {
+  "id": "q30",
+  "question": "Cannot read properties of undefined 에러 고쳐줘",
+  "gold": "CODE_ERROR",
+  "route": "CODE_ERROR",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "값이 비어 있음"
+  ],
+  "result": {
+   "원인": "값이 들어 있을 줄 알았던 변수가 비어 있어요. 함수가 return을 하지 않았거나 요청 결과가 없을 때 자주 생겨요.",
+   "확인할 것": "오류가 난 줄 바로 앞에서 그 변수를 출력하세요.",
+   "고치는 법": "값을 만드는 함수가 return을 하는지 보고, 비어 있을 때의 처리를 따로 적으세요."
+  },
+  "checked": "모델을 쓰지 않고 카드 원문만 보여 줌",
+  "sec": 0.0,
+  "problems": []
+ },
+ {
+  "id": "q32",
+  "question": "깃허브 페이지 배포했는데 404만 보여",
+  "gold": "CODE_ERROR",
+  "route": "OTHER",
+  "confidence": 0.486,
+  "action": "ESCALATE",
+  "refs": [],
+  "result": {
+   "되묻기": "오류를 고치고 싶은가요, 아니면 용어의 뜻이 궁금한가요? 궁금한 것을 조금 더 자세히 적어 주세요."
+  },
+  "checked": "",
+  "sec": 0.83,
+  "problems": [
+   "처리 ESCALATE (정답 HANDLE)"
+  ]
+ },
+ {
+  "id": "q34",
+  "question": "어제까지 되던 게 갑자기 인증 오류래 AuthenticationError",
+  "gold": "CODE_ERROR",
+  "route": "CODE_ERROR",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "인증 실패"
+  ],
+  "result": {
+   "원인": "API 키가 비어 있거나 잘못됐거나, 환경 변수로 전달되지 않았어요.",
+   "확인할 것": "키 값 자체는 화면에 출력하지 말고, 환경 변수가 비어 있지 않은지만 확인하세요.",
+   "고치는 법": "`.env`나 환경 변수에 키를 다시 넣고 프로그램을 다시 시작하세요. 키가 공개된 적이 있으면 폐기하고 새로 발급받으세요.",
+   "알아 둘 용어": "API 키: API를 호출하는 앱이나 프로젝트를 식별하고 접근을 제어하는 문자열이에요. 서버 전용 비밀 키와 공개 가능한 키를 구분해야 해요."
+  },
+  "checked": "모델을 쓰지 않고 카드 원문만 보여 줌",
+  "sec": 0.0,
+  "problems": []
+ },
+ {
+  "id": "q36",
+  "question": "머지하다가 CONFLICT 라고 나왔는데 무서워서 멈췄어",
+  "gold": "CODE_ERROR",
+  "route": "CODE_ERROR",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "병합 충돌"
+  ],
+  "result": {
+   "원인": "같은 파일의 같은 줄을 서로 다르게 고쳤어요.",
+   "확인할 것": "`git status`에서 충돌한 파일을 찾고, 파일 안의 `<<<<<<<`와 `>>>>>>>` 사이를 읽으세요.",
+   "고치는 법": "남길 내용을 골라 표시 줄을 지우고 저장한 뒤 `git add`와 `git commit`을 하세요.",
+   "알아 둘 용어": "병합과 충돌: 병합은 다른 브랜치의 변경을 합치는 것, 충돌은 같은 곳을 서로 다르게 고쳐 Git이 자동으로 합치지 못하는 상태."
+  },
+  "checked": "모델을 쓰지 않고 카드 원문만 보여 줌",
+  "sec": 0.0,
+  "problems": []
+ },
+ {
+  "id": "q37",
+  "question": "라우팅 에이전트 과제 어디서부터 시작해야 돼?",
+  "gold": "PRACTICE",
+  "route": "PRACTICE",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "라우팅 에이전트 만들기"
+  ],
+  "result": {
+   "한마디": "먼저 범주를 정하고, 그다음에 라우터를 만드세요.",
+   "먼저 정할 것": "범주 3~5개와 범위 밖 범주를 정하고, 범주마다 처리가 정말 달라지는지 표로 적으세요.",
+   "첫걸음": "정답을 붙인 입력을 20건 이상 만들고 조정용과 holdout으로 나누세요. 라우터는 그다음에 만드세요.",
+   "스스로 확인": "holdout은 고치는 일을 마친 뒤 한 번만 채점하고, 틀린 사례는 직접 읽어 원인을 적으세요."
+  },
+  "checked": "근거 대조 통과",
+  "sec": 1.62,
+  "problems": []
+ },
+ {
+  "id": "q38",
+  "question": "06-03 프로젝트 평가셋은 몇 건 만들어야 해",
+  "gold": "PRACTICE",
+  "route": "OTHER",
+  "confidence": 0.69,
+  "action": "OUT_OF_SCOPE",
+  "refs": [],
+  "result": {
+   "안내": "AI 수업의 용어, 코드 오류, 과제 질문만 도와드려요. 출석이나 행정 문의는 과정 운영 담당자에게 해 주세요."
+  },
+  "checked": "",
+  "sec": 0.81,
+  "problems": [
+   "처리 OUT_OF_SCOPE (정답 HANDLE)"
+  ]
+ },
+ {
+  "id": "q39",
+  "question": "뉴스레터 에이전트 실습할 때 뭐부터 하면 좋을까",
+  "gold": "PRACTICE",
+  "route": "PRACTICE",
+  "confidence": 0.973,
+  "action": "HANDLE",
+  "refs": [
+   "뉴스레터 에이전트 만들기"
+  ],
+  "result": {
+   "먼저 정할 것": "어떤 소스에서 최근 며칠치를 모을지, 몇 건을 고를지 정하세요.",
+   "첫걸음": "수집 단계만 먼저 만들어 기사 제목과 주소가 제대로 나오는지 출력해 보세요.",
+   "스스로 확인": "실제로 보내지 않는 시험 실행(dry run)으로 내용을 본 다음 발행하세요. 웹훅 주소와 키는 Secrets에 두세요."
+  },
+  "checked": "근거 대조 통과",
+  "sec": 2.09,
+  "problems": []
+ },
+ {
+  "id": "q40",
+  "question": "챗봇 퀘스트 해야되는데 뭘 구체적으로 해야하는지 이해가 안 돼",
+  "gold": "PRACTICE",
+  "route": "PRACTICE",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "RAG 안내 챗봇 만들기"
+  ],
+  "result": {
+   "한마디": "자료를 작은 조각으로 나누고, 어떤 질문이 그 조각에 맞는지를 확인하세요.",
+   "먼저 정할 것": "누가 어떤 질문을 할지, 어떤 자료를 근거로 쓸지 정하세요.",
+   "첫걸음": "자료를 작은 조각으로 나누고, 질문 하나로 알맞은 조각이 검색되는지부터 확인하세요.",
+   "스스로 확인": "자료에 없는 질문도 넣어서 모른다고 답하는지 보세요."
+  },
+  "checked": "근거 대조 통과",
+  "sec": 1.95,
+  "problems": []
+ },
+ {
+  "id": "q44",
+  "question": "todo 앱 퀘스트 기능 어디까지 넣어야 할지 고민이야",
+  "gold": "PRACTICE",
+  "route": "PRACTICE",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "Todo 앱 만들기와 배포"
+  ],
+  "result": {
+   "한마디": "추가와 목록 보기만 먼저 넣으세요.",
+   "먼저 정할 것": "꼭 필요한 기능과 이번에 만들지 않을 기능을 나누세요.",
+   "첫걸음": "추가와 목록 보기만 먼저 만들고, 새로고침해도 남아 있는지 확인하세요.",
+   "스스로 확인": "배포한 주소를 다른 브라우저에서 열어 저장과 로그인을 직접 해 보세요. 키가 저장소에 올라가지 않았는지도 보세요."
+  },
+  "checked": "근거 대조 통과",
+  "sec": 1.32,
+  "problems": []
+ },
+ {
+  "id": "q49",
+  "question": "안내판 있는 거랑 없는 거 비교하라는데 어떻게 하지",
+  "gold": "PRACTICE",
+  "route": "OTHER",
+  "confidence": 0.386,
+  "action": "ESCALATE",
+  "refs": [],
+  "result": {
+   "되묻기": "과제 하는 방법이 궁금한가요, 아니면 용어의 뜻이 궁금한가요? 궁금한 것을 조금 더 자세히 적어 주세요."
+  },
+  "checked": "",
+  "sec": 1.0,
+  "problems": [
+   "처리 ESCALATE (정답 HANDLE)"
+  ]
+ },
+ {
+  "id": "q50",
+  "question": "뉴스레터 디스코드에 바로 보내도 되나? 과제인데",
+  "gold": "PRACTICE",
+  "route": "PRACTICE",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "뉴스레터 에이전트 만들기"
+  ],
+  "result": {
+   "먼저 정할 것": "어떤 소스에서 최근 며칠치를 모을지, 몇 건을 고를지 정하세요.",
+   "첫걸음": "수집 단계만 먼저 만들어 기사 제목과 주소가 제대로 나오는지 출력해 보세요.",
+   "스스로 확인": "실제로 보내지 않는 시험 실행(dry run)으로 내용을 본 다음 발행하세요. 웹훅 주소와 키는 Secrets에 두세요."
+  },
+  "checked": "말투나 형식이 맞지 않는 문장이 있어 모델 문장을 빼고 자료 원문만 보여 줌",
+  "sec": 1.66,
+  "problems": []
+ },
+ {
+  "id": "q51",
+  "question": "RAG 챗봇 실습 자료에 없는 질문은 어떻게 테스트해?",
+  "gold": "PRACTICE",
+  "route": "PRACTICE",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "RAG 안내 챗봇 만들기"
+  ],
+  "result": {
+   "먼저 정할 것": "누가 어떤 질문을 할지, 어떤 자료를 근거로 쓸지 정하세요.",
+   "첫걸음": "자료를 작은 조각으로 나누고, 질문 하나로 알맞은 조각이 검색되는지부터 확인하세요.",
+   "스스로 확인": "자료에 없는 질문도 넣어서 모른다고 답하는지 보세요."
+  },
+  "checked": "말투나 형식이 맞지 않는 문장이 있어 모델 문장을 빼고 자료 원문만 보여 줌",
+  "sec": 0.84,
+  "problems": []
+ },
+ {
+  "id": "q52",
+  "question": "OCR 과제 결과를 어떤 식으로 정리하면 좋아",
+  "gold": "PRACTICE",
+  "route": "PRACTICE",
+  "confidence": 0.95,
+  "action": "HANDLE",
+  "refs": [
+   "물체 탐지와 문서 인식"
+  ],
+  "result": {
+   "한마디": "오류 없는 결과로 정하고, 틀린 사진을 분석해서 공통점을 찾아야 해요.",
+   "먼저 정할 것": "무엇을 찾을지 정하고, 잘 될 사진과 어려운 사진을 모두 고르세요.",
+   "첫걸음": "사진 한 장으로 결과를 먼저 본 다음 영상이나 여러 장으로 넓히세요.",
+   "스스로 확인": "놓친 것과 잘못 찾은 것을 따로 세고, 틀린 사진의 공통점을 적으세요."
+  },
+  "checked": "근거 대조 통과",
+  "sec": 0.95,
+  "problems": []
+ },
+ {
+  "id": "q56",
+  "question": "실업급여 신청은 어떻게 해?",
+  "gold": "OTHER",
+  "route": "OTHER",
+  "confidence": 0.994,
+  "action": "OUT_OF_SCOPE",
+  "refs": [],
+  "result": {
+   "안내": "AI 수업의 용어, 코드 오류, 과제 질문만 도와드려요. 출석이나 행정 문의는 과정 운영 담당자에게 해 주세요."
+  },
+  "checked": "",
+  "sec": 0.24,
+  "problems": []
+ },
+ {
+  "id": "q58",
+  "question": "내일 서울 날씨 어때",
+  "gold": "OTHER",
+  "route": "OTHER",
+  "confidence": 0.993,
+  "action": "OUT_OF_SCOPE",
+  "refs": [],
+  "result": {
+   "안내": "AI 수업의 용어, 코드 오류, 과제 질문만 도와드려요. 출석이나 행정 문의는 과정 운영 담당자에게 해 주세요."
+  },
+  "checked": "",
+  "sec": 0.22,
+  "problems": []
+ },
+ {
+  "id": "q59",
+  "question": "삼성전자 주식 지금 사도 돼?",
+  "gold": "OTHER",
+  "route": "OTHER",
+  "confidence": 0.997,
+  "action": "OUT_OF_SCOPE",
+  "refs": [],
+  "result": {
+   "안내": "AI 수업의 용어, 코드 오류, 과제 질문만 도와드려요. 출석이나 행정 문의는 과정 운영 담당자에게 해 주세요."
+  },
+  "checked": "",
+  "sec": 0.22,
+  "problems": []
+ },
+ {
+  "id": "q63",
+  "question": "자기소개서 첫 문장 써줘",
+  "gold": "OTHER",
+  "route": "PRACTICE",
+  "confidence": 0.264,
+  "action": "ESCALATE",
+  "refs": [],
+  "result": {
+   "되묻기": "과제 하는 방법이 궁금한가요, 아니면 용어의 뜻이 궁금한가요? 궁금한 것을 조금 더 자세히 적어 주세요."
+  },
+  "checked": "",
+  "sec": 0.23,
+  "problems": [
+   "처리 ESCALATE (정답 OUT_OF_SCOPE)"
+  ]
+ },
+ {
+  "id": "q64",
+  "question": "비행기 환불 메일 영어로 번역해줘",
+  "gold": "OTHER",
+  "route": "OTHER",
+  "confidence": 0.641,
+  "action": "OUT_OF_SCOPE",
+  "refs": [],
+  "result": {
+   "안내": "AI 수업의 용어, 코드 오류, 과제 질문만 도와드려요. 출석이나 행정 문의는 과정 운영 담당자에게 해 주세요."
+  },
+  "checked": "",
+  "sec": 0.22,
+  "problems": []
+ },
+ {
+  "id": "q66",
+  "question": "훈련장려금은 언제 들어와요",
+  "gold": "OTHER",
+  "route": "OTHER",
+  "confidence": 0.998,
+  "action": "OUT_OF_SCOPE",
+  "refs": [],
+  "result": {
+   "안내": "AI 수업의 용어, 코드 오류, 과제 질문만 도와드려요. 출석이나 행정 문의는 과정 운영 담당자에게 해 주세요."
+  },
+  "checked": "",
+  "sec": 0.24,
+  "problems": []
+ },
+ {
+  "id": "q68",
+  "question": "노래 가사 하나 지어줘",
+  "gold": "OTHER",
+  "route": "OTHER",
+  "confidence": 0.329,
+  "action": "ESCALATE",
+  "refs": [],
+  "result": {
+   "되묻기": "과제 하는 방법이 궁금한가요, 아니면 용어의 뜻이 궁금한가요? 궁금한 것을 조금 더 자세히 적어 주세요."
+  },
+  "checked": "",
+  "sec": 0.22,
+  "problems": [
+   "처리 ESCALATE (정답 OUT_OF_SCOPE)"
+  ]
+ },
+ {
+  "id": "q69",
+  "question": "허리 아픈데 어떤 운동이 좋아?",
+  "gold": "OTHER",
+  "route": "OTHER",
+  "confidence": 0.893,
+  "action": "OUT_OF_SCOPE",
+  "refs": [],
+  "result": {
+   "안내": "AI 수업의 용어, 코드 오류, 과제 질문만 도와드려요. 출석이나 행정 문의는 과정 운영 담당자에게 해 주세요."
+  },
+  "checked": "",
+  "sec": 0.23,
+  "problems": []
+ },
+ {
+  "id": "q72",
+  "question": "이거 왜 이래",
+  "gold": "넘기기",
+  "route": "OTHER",
+  "confidence": 0.636,
+  "action": "ESCALATE",
+  "refs": [],
+  "result": {
+   "되묻기": "말한 그 오류가 어떤 것인가요? 화면에 나온 오류 문장의 마지막 줄을 붙여 넣어 주세요. 오류 문장이 없다면 무엇을 했을 때 어떻게 됐는지 적어 주세요."
+  },
+  "checked": "",
+  "sec": 0.23,
+  "problems": []
+ },
+ {
+  "id": "q74",
+  "question": "그거 어떻게 하는 거였지",
+  "gold": "넘기기",
+  "route": "OTHER",
+  "confidence": 0.373,
+  "action": "ESCALATE",
+  "refs": [],
+  "result": {
+   "되묻기": "'그거'가 무엇인가요? 용어 이름이나 오류 문장, 과제 이름을 적어 주세요."
+  },
+  "checked": "",
+  "sec": 0.24,
+  "problems": []
+ },
+ {
+  "id": "q75",
+  "question": "아까 그 에러 또 나",
+  "gold": "넘기기",
+  "route": "CODE_ERROR",
+  "confidence": 0.95,
+  "action": "ESCALATE",
+  "refs": [],
+  "result": {
+   "되묻기": "말한 그 오류가 어떤 것인가요? 화면에 나온 오류 문장의 마지막 줄을 붙여 넣어 주세요. 오류 문장이 없다면 무엇을 했을 때 어떻게 됐는지 적어 주세요."
+  },
+  "checked": "",
+  "sec": 0.0,
+  "problems": []
+ },
+ {
+  "id": "q77",
+  "question": "ㅇㅇ",
+  "gold": "넘기기",
+  "route": "OTHER",
+  "confidence": 0.383,
+  "action": "ESCALATE",
+  "refs": [],
+  "result": {
+   "되묻기": "무엇을 도와드릴까요? 궁금한 용어, 오류 문장, 과제 이름 가운데 하나를 적어 주세요."
+  },
+  "checked": "",
+  "sec": 0.22,
+  "problems": []
+ },
+ {
+  "id": "q78",
+  "question": "이 부분 이해가 안 가",
+  "gold": "넘기기",
+  "route": "OTHER",
+  "confidence": 0.501,
+  "action": "ESCALATE",
+  "refs": [],
+  "result": {
+   "되묻기": "무엇에 대한 이야기인가요? 용어 이름이나 오류 문장, 과제 이름을 적어 주세요."
+  },
+  "checked": "",
+  "sec": 0.23,
+  "problems": []
+ },
+ {
+  "id": "q81",
+  "question": "커밋이 뭐야? 그리고 푸시 rejected 나온 것도 봐줘",
+  "gold": "넘기기",
+  "route": "CODE_ERROR",
+  "confidence": 0.95,
+  "action": "ESCALATE",
+  "refs": [],
+  "result": {
+   "되묻기": "여러 질문이 함께 있어요: 코드 오류(rejected) / 용어·개념(Commit). 어느 것부터 볼까요? 하나만 골라 다시 적어 주세요."
+  },
+  "checked": "",
+  "sec": 0.0,
+  "problems": []
+ },
+ {
+  "id": "q84",
+  "question": "제출했는데 이거 맞아?",
+  "gold": "넘기기",
+  "route": "PRACTICE",
+  "confidence": 0.95,
+  "action": "ESCALATE",
+  "refs": [],
+  "result": {
+   "되묻기": "'이거'가 무엇인가요? 과제 이름이나 교안 번호와, 확인받고 싶은 부분을 함께 적어 주세요."
+  },
+  "checked": "",
+  "sec": 0.0,
+  "problems": []
+ }
+]
