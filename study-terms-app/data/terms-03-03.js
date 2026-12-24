@@ -902,6 +902,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "concurrency",
+    "src": "03-03 · 06-04",
     "term": "Concurrency",
     "ko": "동시 처리",
     "full": "",
@@ -917,7 +918,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "chunking",
-    "src": "03-03 · 04-05",
+    "src": "03-03 · 04-05 · 06-04",
     "term": "Chunking",
     "ko": "청킹 (문서 나누기)",
     "full": "",

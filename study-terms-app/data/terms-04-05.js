@@ -49,6 +49,7 @@ addSection('04-05', "RAG 챗봇 만들기·배포·평가", [
   },
   {
     "id": "bm25",
+    "src": "04-05 · 06-04",
     "term": "BM25",
     "ko": "BM25 (낱말 일치 검색)",
     "full": "Best Matching 25",
@@ -64,6 +65,7 @@ addSection('04-05', "RAG 챗봇 만들기·배포·평가", [
   },
   {
     "id": "hybrid-search",
+    "src": "04-05 · 06-04",
     "term": "Hybrid Search",
     "ko": "하이브리드 검색 (벡터 + BM25)",
     "full": "",
@@ -80,6 +82,7 @@ addSection('04-05', "RAG 챗봇 만들기·배포·평가", [
   },
   {
     "id": "rrf",
+    "src": "04-05 · 06-04",
     "term": "RRF (Reciprocal Rank Fusion)",
     "ko": "순위 역수 합치기",
     "full": "Reciprocal Rank Fusion",
@@ -250,7 +253,7 @@ addSection('04-05', "RAG 챗봇 만들기·배포·평가", [
   },
   {
     "id": "grounded-answer",
-    "src": "04-05 · 06-03",
+    "src": "04-05 · 06-03 · 06-04",
     "term": "Grounded Answer",
     "ko": "근거 기반 답변",
     "full": "",
@@ -266,7 +269,7 @@ addSection('04-05', "RAG 챗봇 만들기·배포·평가", [
   },
   {
     "id": "refusal-answer",
-    "src": "04-05 · 06-03",
+    "src": "04-05 · 06-03 · 06-04",
     "term": "Refusal (Out-of-scope Answer)",
     "ko": "거부 답변 (자료에 없다고 답하기)",
     "full": "",
@@ -426,7 +429,7 @@ addSection('04-05', "RAG 챗봇 만들기·배포·평가", [
   },
   {
     "id": "self-judge-limit",
-    "src": "04-05 · 05-03",
+    "src": "04-05 · 05-03 · 06-04",
     "term": "Self-judging Limit",
     "ko": "같은 모델이 답하고 채점하는 한계",
     "full": "",
