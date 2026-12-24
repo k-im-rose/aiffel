@@ -137,7 +137,7 @@ addSection('03-09', "AI 적용 지점과 PoC", [
   },
   {
     "id": "embedding-search",
-    "src": "03-09 · 04-05",
+    "src": "03-09 · 04-05 · 06-04",
     "term": "Embedding Search",
     "ko": "임베딩 검색 (의미 검색)",
     "full": "",
@@ -219,7 +219,7 @@ addSection('03-09', "AI 적용 지점과 PoC", [
   },
   {
     "id": "top-k",
-    "src": "03-09 · 04-05",
+    "src": "03-09 · 04-05 · 06-04",
     "term": "Top-k",
     "ko": "상위 k개",
     "full": "",
