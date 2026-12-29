@@ -826,6 +826,7 @@ addSection('03-03', "로컬 LLM과 실행 위치", [
   },
   {
     "id": "token-pricing",
+    "src": "03-03 · 06-05",
     "term": "Input / Output Token Pricing",
     "ko": "입력·출력 토큰 요금",
     "full": "",

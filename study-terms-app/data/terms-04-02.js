@@ -120,7 +120,7 @@ addSection('04-02', "프롬프트 기법의 변천과 응답 평가 지표", [
   },
   {
     "id": "claude-models",
-    "src": "04-02 · 05-03",
+    "src": "04-02 · 05-03 · 06-05",
     "term": "Claude Models (Haiku · Sonnet · Opus)",
     "ko": "클로드 모델 계열",
     "full": "",
@@ -167,7 +167,7 @@ addSection('04-02', "프롬프트 기법의 변천과 응답 평가 지표", [
   },
   {
     "id": "multi-agent",
-    "src": "04-02 · 05-03 · 05-04 · 06-01",
+    "src": "04-02 · 05-03 · 05-04 · 06-01 · 06-05",
     "term": "Multi-agent System",
     "ko": "다중 에이전트",
     "full": "",
@@ -404,7 +404,7 @@ addSection('04-02', "프롬프트 기법의 변천과 응답 평가 지표", [
   },
   {
     "id": "llm-as-judge",
-    "src": "04-02 · 04-05 · 05-03 · 06-02 · 06-04",
+    "src": "04-02 · 04-05 · 05-03 · 06-02 · 06-04 · 06-05",
     "term": "LLM-as-a-Judge",
     "ko": "모델을 채점자로 쓰기",
     "full": "Large Language Model as a Judge",
