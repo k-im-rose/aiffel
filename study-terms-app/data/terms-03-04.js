@@ -401,7 +401,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "ground-truth",
-    "src": "03-04 · 03-09 · 06-03",
+    "src": "03-04 · 03-09 · 06-03 · 06-06",
     "term": "Ground Truth",
     "ko": "정답 자료",
     "full": "",
@@ -417,7 +417,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "false-positive-negative",
-    "src": "03-04 · 03-08 · 06-02",
+    "src": "03-04 · 03-08 · 06-02 · 06-06",
     "term": "False Positive / False Negative",
     "ko": "오탐 / 미탐",
     "full": "",
@@ -589,7 +589,7 @@ addSection('03-04', "문서 인식과 객체 탐지", [
   },
   {
     "id": "reproducibility",
-    "src": "03-04 · 03-05 · 04-02 · 05-03 · 05-06",
+    "src": "03-04 · 03-05 · 04-02 · 05-03 · 05-06 · 06-06",
     "term": "Reproducibility",
     "ko": "재현성",
     "full": "",
